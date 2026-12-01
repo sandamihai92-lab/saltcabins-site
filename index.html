@@ -2,202 +2,615 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Salt Cabins – căbănuțe cu ciubăr la Ocnele Mari, lângă Ocnița (Vâlcea)</title>
-<meta name="description" content="5 căbănuțe cu baie proprie, ciubăr, foc de tabără, grătar și foișor comun pentru grupuri, pe un teren de 4.000 m² la Ocnele Mari, lângă Ocnița, județul Vâlcea.">
-<meta property="og:title" content="Salt Cabins – căbănuțe la Ocnele Mari, Vâlcea">
-<meta property="og:description" content="5 căbănuțe cu baie proprie, ciubăr, foc de tabără și foișor comun pentru tot grupul.">
-<meta property="og:image" content="https://saltcabins.ro/img/cabanute.jpg">
-<meta property="og:url" content="https://saltcabins.ro/">
-<meta name="theme-color" content="#1c2330">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salt Cabins | Cabane din lemn de închiriat în Ocnele Mari, Vâlcea</title>
 <link rel="canonical" href="https://saltcabins.ro/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Salt Cabins","image":"https://saltcabins.ro/img/cabanute.jpg","telephone":"+40758285015","url":"https://saltcabins.ro/","address":{"@type":"PostalAddress","streetAddress":"Strada Slătioarele 2","addressLocality":"Ocnele Mari","addressRegion":"Vâlcea","addressCountry":"RO"},"checkinTime":"12:00","checkoutTime":"10:00","paymentAccepted":"Cash","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Wi-Fi gratuit","value":true},{"@type":"LocationFeatureSpecification","name":"Parcare gratuită","value":true},{"@type":"LocationFeatureSpecification","name":"Aer condiționat","value":true},{"@type":"LocationFeatureSpecification","name":"Ciubăr","value":true}],"hasMap":"https://www.google.com/maps?cid=10594992471402488590"}
-</script>
+<meta property="og:title" content="Salt Cabins | Cabane din lemn în Ocnele Mari, Vâlcea">
+<meta property="og:description" content="Cinci cabane din lemn pentru până la 10 persoane, cu terasă, ciubăr, foișor și 4.000 m² de spațiu verde. Rezervări pe WhatsApp.">
+<meta property="og:image" content="https://saltcabins.ro/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://saltcabins.ro/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/hero-1600.webp" imagesrcset="img/hero-800.webp 800w, img/hero-1600.webp 1089w" imagesizes="100vw" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<meta name="description" content="Salt Cabins: cinci cabane din lemn în mijlocul naturii, în Ocnele Mari, Vâlcea. Terasă cu priveliște, ciubăr, foișor și 4.000 m² de spațiu verde. Rezervări pe WhatsApp.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/lora.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
 <style>
-:root{--bg:#f6f2ec;--ink:#1c2330;--muted:#5d6573;--card:#fff;--line:#e4ddd2;--gold:#b8873b;--wa:#1f9d55}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--ink:#f1ede6;--muted:#a7adb8;--card:#1c222b;--line:#2b323d;--gold:#d9a85a}}
-:root[data-theme="dark"]{--bg:#14181f;--ink:#f1ede6;--muted:#a7adb8;--card:#1c222b;--line:#2b323d;--gold:#d9a85a}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-img{display:block;width:100%;height:100%;object-fit:cover}
+@font-face{font-family:"Lora";src:url("fonts/lora.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dmsans.woff") format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+/* Layout: full-bleed drone photo hero with hill silhouette, quiet intro with numbers, cabins mosaic, deep-forest band for outdoor spaces, seasonal gallery with filters, local guide, forest contact band. Nature palette: forest, moss, bark, misty ground, autumn-leaf accent. */
+:root{
+  --mist:#eef2ec; --paper:#f8faf6; --forest:#1d3529; --forest-2:#27473a; --moss:#5b7348;
+  --bark:#7a4e2d; --leaf:#c88a36; --leaf-soft:#e8c48a;
+  --fg:#1f2a24; --muted:#5b665f; --line:#d6ded5;
+  --on-dark:#eef3ec; --on-dark-muted:#b9c8bc;
+  --wa:#1f8f4e;
+  --display:"Lora",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --label:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --mist:#121b16; --paper:#18241d; --forest:#0e1a14; --forest-2:#173026; --moss:#9fb88a;
+  --bark:#d49a6a; --leaf:#e2a552; --leaf-soft:#efcf98;
+  --fg:#e5ece6; --muted:#a9b6ad; --line:#2a3a31; --wa:#25a85c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --mist:#121b16; --paper:#18241d; --forest:#0e1a14; --forest-2:#173026; --moss:#9fb88a;
+  --bark:#d49a6a; --leaf:#e2a552; --leaf-soft:#efcf98;
+  --fg:#e5ece6; --muted:#a9b6ad; --line:#2a3a31; --wa:#25a85c; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--fg);font-family:var(--body);font-size:1.075rem;line-height:1.7}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;text-wrap:balance;margin:0;color:var(--forest)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:var(--fg)}}
+:root[data-theme="dark"] :is(h1,h2,h3){color:var(--fg)}
+p{margin:0}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.15;letter-spacing:-.01em}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
-h3{font-size:22px;margin-bottom:8px}
-.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
-/* nav */
-nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;color:#fff}
-.logo{font-family:Fraunces,serif;font-size:22px;font-weight:650;letter-spacing:.02em;text-decoration:none}
-nav .links a{margin-left:20px;text-decoration:none;font-size:15px;opacity:.9}
-@media (max-width:720px){nav .links{display:none}}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--label);font-weight:700;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--moss);display:flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+section{padding-block:clamp(4rem,9vw,7rem)}
+.h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-top:1rem}
+.sub{color:var(--muted);margin-top:1.1rem;max-width:36rem;font-size:1.12rem}
+
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--label);font-weight:700;font-size:.86rem;letter-spacing:.02em;text-decoration:none;border-radius:999px;padding:.9rem 1.4rem;border:0;cursor:pointer;transition:transform .2s ease,background-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-line{color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-line:hover{background:rgba(255,255,255,.12)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--forest)}
+.top{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:20;transition:background-color .3s ease,box-shadow .3s ease}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.top.solid{background:color-mix(in srgb,var(--forest) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 10px 30px -20px rgba(0,0,0,.6)}
+.logo{color:#fff;text-decoration:none;font-family:var(--label);font-weight:700;letter-spacing:.32em;font-size:.95rem;white-space:nowrap;display:flex;align-items:center;gap:.6rem}
+.logo svg{width:26px;height:26px;color:var(--leaf-soft)}
+nav.links{display:flex;gap:1.6rem;font-family:var(--label);font-weight:600;font-size:.8rem;letter-spacing:.04em}
+nav.links a{color:rgba(255,255,255,.82);text-decoration:none}
+nav.links a:hover{color:#fff}
+.top .btn{padding:.6rem 1.05rem;font-size:.78rem}
+@media (max-width:900px){nav.links{display:none}}
+
+.right{display:flex;align-items:center;gap:.6rem}
+.burger{display:none;width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{background:var(--forest);padding:.4rem max(18px,env(safe-area-inset-right,0px)) 1.2rem max(18px,env(safe-area-inset-left,0px));display:grid}
+.menu a{color:#fff;text-decoration:none;font-family:var(--display);font-size:1.35rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+nav.links a.on{color:#fff;box-shadow:0 2px 0 var(--leaf-soft)}
+@media (max-width:900px){.burger{display:inline-flex}}
+@media (max-width:440px){.logo{letter-spacing:.16em;font-size:.82rem;gap:.45rem}.logo svg{width:22px;height:22px}.top .btn{padding:.55rem .8rem}.right{gap:.45rem}.burger{width:40px;height:40px}}
+@media (min-width:901px){.menu{display:none!important}}
+
+/* quick links */
+.quick{position:relative;z-index:4;margin-top:-1.4rem}
+.quick .wrap{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.quick a{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--label);font-weight:600;font-size:.8rem;text-decoration:none;color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;transition:border-color .2s ease,transform .2s ease}
+.quick a:hover{border-color:var(--moss);transform:translateY(-1px)}
+.quick svg{width:18px;height:18px;flex:none;color:var(--moss);stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.quick .wrap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.4rem;scrollbar-width:none}.quick a{flex:none}}
+section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 80px)}
+
+.totop{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:46px;height:46px;border-radius:999px;display:grid;place-items:center;background:var(--forest);color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.totop svg{width:20px;height:20px}
+@media (min-width:901px){.totop{left:auto;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+
 /* hero */
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,30,.45) 0%,rgba(14,20,30,.05) 35%,rgba(14,20,30,.75) 100%)}
-.hero .wrap{position:relative;z-index:2;padding-bottom:64px;width:100%}
-.hero h1{font-size:clamp(38px,6.4vw,72px);max-width:14ch;margin-bottom:16px}
-.hero p{font-size:clamp(17px,2vw,20px);max-width:46ch;opacity:.95;margin-bottom:26px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
-.btn svg{width:20px;height:20px}
-.wa{background:var(--wa);color:#fff}
-.call{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(6px)}
-.call.dark{background:transparent;color:var(--ink);border-color:var(--line)}
-/* sections */
-section{padding:84px 0}
-.lead{color:var(--muted);max-width:60ch;font-size:18px}
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-.split.rev{grid-template-columns:1fr 1.1fr}
-.split.rev .media{order:2}
-@media (max-width:860px){.split,.split.rev{grid-template-columns:1fr;gap:28px}.split.rev .media{order:0}}
-.media{border-radius:18px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
-ul.feat{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
-ul.feat li{padding-left:22px;position:relative;font-size:16px}
-ul.feat li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
-@media (max-width:480px){ul.feat{grid-template-columns:1fr}}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:34px}
-.gallery figure{margin:0;border-radius:14px;overflow:hidden}
-.gallery .w2{grid-column:span 2}.gallery .h2{grid-row:span 2}
-@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.card .ph{aspect-ratio:4/3}
-.card .tx{padding:20px 22px 24px}
-.card p{color:var(--muted);font-size:16px}
-@media (max-width:860px){.cards{grid-template-columns:1fr}}
-.info{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
-.info div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.info b{display:block;font-family:Fraunces,serif;font-size:22px;margin-bottom:4px}
-.info span{color:var(--muted);font-size:15px}
-@media (max-width:860px){.info{grid-template-columns:1fr 1fr}}
-.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;margin-top:28px;background:var(--card)}
-.map iframe{width:100%;height:100%;border:0}
-@media (max-width:600px){.map{aspect-ratio:4/5}}
-.contact{background:#1c2330;color:#f1ede6;text-align:center}
-.contact .lead{color:#c5cad3;margin:0 auto 28px}
-.contact .btns{justify-content:center}
-footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
-.float{position:fixed;right:16px;bottom:16px;z-index:20;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
-.float svg{width:30px;height:30px;fill:#fff}
+.hero{position:relative;min-height:clamp(560px,86vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1d3529}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,16,.6) 0%,rgba(10,22,16,.22) 28%,rgba(10,22,16,.5) 55%,rgba(10,22,16,.9) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:0 clamp(6rem,12vw,9rem)}
+.hero .eyebrow{color:var(--leaf-soft)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6.6vw,5.4rem);max-width:15ch;margin-top:1.1rem;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero p{max-width:34rem;margin-top:1.2rem;font-size:clamp(1.05rem,1.5vw,1.2rem);color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero .eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hills{position:absolute;left:0;right:0;bottom:-1px;z-index:3;width:100%;height:clamp(50px,8vw,110px);color:var(--mist)}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:end}
+.intro .lede{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.3;color:var(--forest)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .intro .lede{color:var(--fg)}}
+:root[data-theme="dark"] .intro .lede{color:var(--fg)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.num b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.3rem);line-height:1;color:var(--bark);font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:.5rem;font-size:.92rem;color:var(--muted);line-height:1.35}
+@media (max-width:860px){.intro .wrap{grid-template-columns:1fr}}
+
+/* cabins */
+.cabins{padding-top:0}
+.cabins .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:.8rem;min-width:0}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.mosaic .a{grid-row:span 2;aspect-ratio:3/4.2}
+.mosaic .b,.mosaic .c{aspect-ratio:1/1}
+.cabins .text{min-width:0}
+ul.amen{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+ul.amen li{display:flex;align-items:center;gap:.8rem;padding:.95rem 0;border-bottom:1px solid var(--line);font-weight:600}
+ul.amen svg{width:26px;height:26px;flex:none;color:var(--moss);stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:860px){.cabins .wrap{grid-template-columns:1fr}}
+@media (max-width:420px){ul.amen{grid-template-columns:1fr}}
+
+/* outdoors band */
+.out{background:var(--forest);color:var(--on-dark);position:relative}
+.out h2{color:var(--on-dark)}
+.out .eyebrow{color:var(--leaf-soft)}
+.out .sub{color:var(--on-dark-muted)}
+.out .hills-top{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(40px,6vw,80px);color:var(--mist);transform:scaleY(-1)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.feat figure{margin:0;min-width:0}
+.feat img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.feat figcaption{margin-top:1rem}
+.feat h3{color:var(--on-dark);font-size:1.45rem}
+.feat p{color:var(--on-dark-muted);margin-top:.3rem;font-size:1rem}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem;border-top:1px solid rgba(238,243,236,.16);padding-top:2rem}
+.more div{display:flex;gap:.9rem;align-items:flex-start;min-width:0}
+.more svg{width:30px;height:30px;flex:none;color:var(--leaf-soft);stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:.2rem}
+.more h3{color:var(--on-dark);font-size:1.2rem}
+.more p{color:var(--on-dark-muted);font-size:.97rem;margin-top:.2rem}
+@media (max-width:900px){.feat,.more{grid-template-columns:1fr 1fr}}
+@media (max-width:580px){.feat,.more{grid-template-columns:1fr}.feat img{aspect-ratio:4/3.4}}
+
+/* seasons gallery */
+.seasons .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font-family:var(--label);font-weight:600;font-size:.78rem;letter-spacing:.04em;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--on-dark)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:#0e1a14}}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:#0e1a14}
+.grid{columns:3 240px;column-gap:.9rem;margin-top:2.4rem}
+.grid button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 .9rem;break-inside:avoid;cursor:zoom-in;border-radius:4px;overflow:hidden;position:relative}
+.grid img{width:100%;height:auto;transition:transform .5s ease}
+@media (max-width:600px){.grid{columns:2;column-gap:.55rem}.grid button{margin-bottom:.55rem}.grid button span{font-size:.58rem;left:.45rem;bottom:.45rem}}
+.grid button:hover img{transform:scale(1.04)}
+.grid button span{position:absolute;left:.7rem;bottom:.7rem;font-family:var(--label);font-weight:700;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(14,26,20,.62);padding:.35rem .6rem;border-radius:999px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh}
+dialog.lb::backdrop{background:rgba(8,16,12,.9)}
+dialog.lb img{max-height:86vh;width:auto;border-radius:4px}
+dialog.lb .close{position:absolute;top:.6rem;right:.6rem;background:rgba(14,26,20,.8);color:#fff;border:0;border-radius:999px;width:2.4rem;height:2.4rem;font-size:1.3rem;cursor:pointer}
+dialog.lb p{color:#e8efe9;font-family:var(--label);font-size:.82rem;margin-top:.5rem;text-align:center}
+
+/* reviews */
+.reviews{padding-block:clamp(3rem,6vw,4.5rem)}
+.rv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.6rem}
+.rv > div{min-width:0;max-width:40rem}
+.btn-rv{background:var(--forest);color:var(--on-dark)}
+.btn-rv svg{color:var(--leaf-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-rv{background:var(--moss);color:#0e1a14}:root:not([data-theme="light"]) .btn-rv svg{color:#0e1a14}}
+:root[data-theme="dark"] .btn-rv{background:var(--moss);color:#0e1a14}
+:root[data-theme="dark"] .btn-rv svg{color:#0e1a14}
+
+/* guide */
+.guide{background:var(--paper);border-top:1px solid var(--line)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.post{display:flex;flex-direction:column;text-decoration:none;min-width:0;border-top:2px solid var(--forest);padding-top:1.3rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .post{border-top-color:var(--moss)}}
+:root[data-theme="dark"] .post{border-top-color:var(--moss)}
+.post .tag{font-family:var(--label);font-weight:700;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bark)}
+.post h3{font-size:1.5rem;margin-top:.6rem}
+.post p{color:var(--muted);margin-top:.6rem;font-size:.98rem}
+.post .go{margin-top:1rem;font-family:var(--label);font-weight:700;font-size:.78rem;letter-spacing:.06em;color:var(--moss)}
+.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (max-width:900px){.posts{grid-template-columns:1fr}}
+
+/* booking form */
+.book{margin-top:1.8rem;display:grid;gap:.9rem;max-width:34rem}
+.book .row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.book label{display:grid;gap:.35rem;font-family:var(--label);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf-soft);min-width:0}
+.book input,.book select,.book textarea{font:500 1rem var(--body);letter-spacing:0;text-transform:none;color:#1f2a24;background:#f8faf6;border:1.5px solid transparent;border-radius:6px;padding:.7rem .8rem;width:100%;min-width:0;color-scheme:light}
+.book textarea{resize:vertical;min-height:3.2rem}
+.book input:focus,.book select:focus,.book textarea:focus{outline:none;border-color:var(--leaf-soft);box-shadow:0 0 0 3px rgba(232,196,138,.35)}
+.book.tried [aria-invalid="true"]{border-color:#f0a39a}
+.book .sum{font-family:var(--display);font-size:1.15rem;color:var(--on-dark)}
+.book .err{color:#ffd2cc;font-weight:600;font-size:.95rem}
+.book .fine{color:var(--on-dark-muted);font-size:.86rem;line-height:1.5}
+.book .cta{margin-top:.2rem}
+@media (max-width:460px){.book .row2{grid-template-columns:1fr}}
+
+/* booking popup */
+dialog.bk{border:0;padding:0;background:transparent;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px)}
+dialog.bk::backdrop{background:rgba(8,16,12,.72)}
+.bk-in{position:relative;background:var(--forest-2);color:var(--on-dark);border-radius:14px;padding:1.6rem 1.4rem 1.4rem;max-height:calc(100dvh - 24px);overflow:auto}
+.bk-in .eyebrow{color:var(--leaf-soft)}
+.bk-in h2{color:var(--on-dark);font-size:1.8rem;margin-top:.6rem}
+.bk-in .book{margin-top:1.2rem}
+.bk-in .close{position:absolute;top:.7rem;right:.7rem;width:2.4rem;height:2.4rem;border-radius:999px;border:1px solid rgba(238,243,236,.3);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}
+.bk-in .btn-line{display:none}
+.bk-in > .eyebrow{padding-right:3rem}
+.bk-in h2{padding-right:2.6rem}
+.bk-in .book .cta{position:sticky;bottom:-1.4rem;background:var(--forest-2);padding-block:.7rem 1rem;margin-inline:-1.4rem;padding-inline:1.4rem;box-shadow:0 -10px 16px -12px rgba(0,0,0,.6)}
+@media (max-width:480px),(max-height:700px){
+  .bk-in{padding:1.2rem 1.1rem 1.1rem}
+  .bk-in h2{font-size:1.45rem;margin-top:.4rem}
+  .bk-in .book{margin-top:.9rem;gap:.7rem}
+  .bk-in .book label{gap:.25rem}
+  .bk-in .book input,.bk-in .book select,.bk-in .book textarea{padding:.6rem .75rem}
+  .bk-in .book .row2{grid-template-columns:1fr 1fr;gap:.6rem}
+  .bk-in .book .sum{font-size:1.02rem}
+  .bk-in .book .cta{margin-inline:-1.1rem;padding-inline:1.1rem;bottom:-1.1rem}
+  .bk-in .book .cta .btn{width:100%;justify-content:center}
+}
+@media (max-width:360px){.bk-in .book .row2{grid-template-columns:1fr}.bk-in .book .cta .btn{font-size:.8rem;padding-inline:.8rem;white-space:nowrap}}
+
+/* contact */
+.contact{background:var(--forest-2);color:var(--on-dark);position:relative;overflow:hidden}
+.contact h2{color:var(--on-dark)}
+.contact .eyebrow{color:var(--leaf-soft)}
+.contact .box{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:center;position:relative;z-index:1}
+.contact .sub{color:var(--on-dark-muted)}
+.contact .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+dl.info{margin:0;display:grid;gap:1.4rem;border:1px solid rgba(238,243,236,.2);border-radius:6px;padding:1.6rem 1.7rem;min-width:0;background:rgba(0,0,0,.12)}
+dl.info dt{font-family:var(--label);font-weight:700;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--leaf-soft)}
+dl.info dd{margin:.35rem 0 0;font-family:var(--display);font-size:1.4rem;overflow-wrap:anywhere}
+dl.info dd.soc{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.ig{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;color:inherit}
+.ig svg{width:22px;height:22px;color:var(--leaf-soft)}
+.ig:hover{text-decoration:underline;text-underline-offset:4px}
+footer a{color:inherit}
+.copy{margin-left:.7rem;font:700 .68rem var(--label);letter-spacing:.08em;background:transparent;color:var(--leaf-soft);border:1px solid rgba(232,196,138,.5);border-radius:999px;padding:.25rem .65rem;cursor:pointer;vertical-align:middle}
+.contact .leafs{position:absolute;right:-60px;bottom:-60px;width:360px;height:360px;color:rgba(238,243,236,.05);z-index:0}
+@media (max-width:860px){.contact .box{grid-template-columns:1fr}}
+
+footer{background:var(--forest);color:var(--on-dark-muted);padding-block:1.8rem;font-family:var(--label);font-size:.76rem;letter-spacing:.03em}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+@media (max-width:900px){.fab{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
-<nav>
-  <a class="logo" href="#">Salt Cabins</a>
-  <div class="links"><a href="#cabanute">Căbănuțe</a><a href="#foisor">Foișor</a><a href="#ciubar">Ciubăr</a><a href="#locatie">Locație</a><a href="#contact">Contact</a></div>
-</nav>
-
-<header class="hero">
-  <img src="img/cabanute.jpg" alt="Căbănuțele Salt Cabins din lemn, pe gazon, cu pădure în spate">
+<header class="top" id="top">
   <div class="wrap">
-    <div class="kicker">Ocnele Mari · lângă Ocnița · Vâlcea</div>
-    <h1>Căbănuțe cu ciubăr, liniște și loc pentru tot grupul</h1>
-    <p>5 căbănuțe cu baie proprie, pe un teren de 4.000 m², cu ciubăr, foc de tabără, grătar și un foișor comun cu bucătărie.</p>
-    <div class="btns">
-      <a class="btn wa" href="https://wa.me/40758285015?text=Bun%C4%83%20ziua!%20A%C8%99%20dori%20informa%C8%9Bii%20despre%20cazare%20la%20Salt%20Cabins."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Scrieți-ne pe WhatsApp</a>
-      <a class="btn call" href="tel:+40758285015"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0758 285 015</a>
+    <a class="logo" href="#acasa"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 26 12 12l5 7 4-5 8 12Z"/><path d="M16 4v6M13 7l3-3 3 3"/></svg>SALT CABINS</a>
+    <nav class="links" aria-label="Secțiuni">
+      <a href="#cabane">Cabanele</a>
+      <a href="#afara">În aer liber</a>
+      <a href="#galerie">Anotimpuri</a>
+      <a href="#recenzii">Recenzii</a>
+      <a href="#ghid">Ghidul tău</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <a class="btn btn-wa openbk" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Rezervă</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="menu" id="menu" hidden aria-label="Meniu">
+    <a href="#cabane">Cabanele</a>
+    <a href="#afara">În aer liber</a>
+    <a href="#galerie">Anotimpuri</a>
+    <a href="#recenzii">Recenzii</a>
+    <a href="#ghid">Ghidul tău Salt Cabins</a>
+    <a href="#contact">Rezervare rapidă</a>
+    <a href="https://www.instagram.com/saltcabins" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://www.tiktok.com/@saltcabins" target="_blank" rel="noopener">TikTok ↗</a>
+    <a href="https://www.facebook.com/share/1QXUMGG579/" target="_blank" rel="noopener">Facebook ↗</a>
+  </nav>
 </header>
 
-<section id="cabanute">
-  <div class="wrap split">
-    <div class="media"><img src="img/dormitor.jpg" alt="Dormitor într-o căbănuță, cu pat dublu și lămpi" loading="lazy"></div>
-    <div>
-      <div class="kicker">Căbănuțele</div>
-      <h2>Fiecare căbănuță, cu tot ce vă trebuie</h2>
-      <p class="lead">Cinci căbănuțe din lemn, fiecare cu baie proprie și terasă, așezate pe gazon, între grădină și pădure.</p>
-      <ul class="feat">
-        <li>Baie proprie</li><li>Aer condiționat</li><li>TV</li><li>Wi-Fi gratuit</li><li>Minifrigider</li><li>Dulap</li><li>Uscător de păr</li><li>Parcare gratuită</li>
-      </ul>
+<main id="acasa">
+  <section class="hero" style="padding-block:0">
+    <img class="bg" src="img/hero-1600.webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1089w" sizes="100vw" width="1089" height="1444" alt="Cabanele Salt Cabins văzute de sus, printre copaci, pe un deal verde din Ocnele Mari" fetchpriority="high">
+    <div class="wrap">
+      <div class="eyebrow">Ocnele Mari • Vâlcea</div>
+      <h1>Cabane din lemn, în mijlocul naturii.</h1>
+      <p>Cinci cabane pe un deal liniștit, înconjurate de 4.000 m² de verdeață. Loc pentru până la 10 persoane.</p>
+      <div class="cta">
+        <a class="btn btn-wa openbk" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Rezervă pe WhatsApp</a>
+        <a class="btn btn-line" href="#cabane">Descoperă cabanele</a>
+      </div>
     </div>
-  </div>
+    <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" opacity=".45" d="M0 70 C180 30 300 30 470 58 C640 86 760 40 940 34 C1120 28 1280 62 1440 50 V110 H0Z"/><path fill="currentColor" d="M0 92 C200 62 360 70 540 86 C720 102 880 66 1060 64 C1240 62 1340 84 1440 80 V110 H0Z"/></svg>
+  </section>
+
+  <nav class="quick" aria-label="Mergi direct la">
+    <div class="wrap">
+      <a href="#cabane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Cabanele</a>
+      <a href="#afara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 14h4l-3 5h12l-3-5h4Z"/><path d="M12 19v2"/></svg>În aer liber</a>
+      <a href="#galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Anotimpuri</a>
+      <a href="#recenzii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8Z"/></svg>Recenzii</a>
+      <a href="#ghid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z"/></svg>Ghidul tău</a>
+      <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rezervare</a>
+    </div>
+  </nav>
+
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Bine ați venit</div>
+        <p class="lede" style="margin-top:1.2rem">Lemn, dealuri împădurite și liniște. Un loc unde dimineața începe cu cafeaua pe terasă, iar seara se termină lângă foc.</p>
+      </div>
+      <div class="nums">
+        <div class="num"><b>5</b><span>cabane din lemn, cu baie proprie</span></div>
+        <div class="num"><b>10</b><span>persoane în total</span></div>
+        <div class="num"><b>4.000</b><span>m² de spațiu verde</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cabins" id="cabane">
+    <div class="wrap">
+      <div class="mosaic">
+        <img class="a" src="img/noapte-1600.webp" srcset="img/noapte-800.webp 800w, img/noapte-1600.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px" width="1200" height="1600" alt="Cabană din lemn cu terasă, luminată seara de ghirlande" loading="lazy">
+        <img class="b" src="img/dormitor1-1600.webp" srcset="img/dormitor1-800.webp 800w, img/dormitor1-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px" width="1600" height="1200" alt="Dormitor cu pat dublu, draperii și papuci pregătiți" loading="lazy">
+        <img class="c" src="img/dormitor2-1600.webp" srcset="img/dormitor2-800.webp 800w, img/dormitor2-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px" width="1600" height="1200" alt="Dormitor luminos cu pat dublu și oglindă rotundă" loading="lazy">
+      </div>
+      <div class="text">
+        <div class="eyebrow">Cabanele</div>
+        <h2 class="h2">Confort simplu, din lemn și lumină.</h2>
+        <p class="sub">Fiecare dintre cele cinci cabane are terasa ei și baie proprie, cu tot ce trebuie pentru câteva zile liniștite.</p>
+        <ul class="amen">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>Baie proprie</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v10M19 10v10M3 20h18M8 10V6h8v4"/></svg>Terasă</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></svg>Minifrigider</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg>TV</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="7" rx="2"/><path d="M7 15c0 1.5-1 2-1 3.5M12 15v4M17 15c0 1.5 1 2 1 3.5"/></svg>Aer condiționat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="out" id="afara">
+    <svg class="hills-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 50 C220 20 380 26 560 44 C740 62 900 28 1080 26 C1260 24 1360 46 1440 42 V80 H0Z"/></svg>
+    <div class="wrap">
+      <div class="eyebrow">În aer liber</div>
+      <h2 class="h2">Natura începe de la ușa cabanei.</h2>
+      <p class="sub">În jurul cabanelor sunt 4.000 m² de spațiu verde, o terasă mare cu priveliște spre dealuri și locuri în care să vă strângeți seara.</p>
+      <div class="feat">
+        <figure><img src="img/priveliste-1600.webp" srcset="img/priveliste-800.webp 800w, img/priveliste-1600.webp 954w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px" width="954" height="1600" alt="Priveliște de pe terasă spre dealuri și copaci tomnatici" loading="lazy"><figcaption><h3>Terasa mare</h3><p>Cu priveliște spre dealurile din jur.</p></figcaption></figure>
+        <figure><img src="img/ciubar-1600.webp" srcset="img/ciubar-800.webp 800w, img/ciubar-1600.webp 1448w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px" width="1448" height="1086" alt="Ciubăr din lemn în grădină, printre copaci" loading="lazy"><figcaption><h3>Ciubăr</h3><p>Pentru relaxare în aer liber, între copaci.</p></figcaption></figure>
+        <figure><img src="img/gradina-1600.webp" srcset="img/gradina-800.webp 800w, img/gradina-1600.webp 1086w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px" width="1086" height="1448" alt="Alee de pietriș printre gazon și brazi tineri, lângă o cabană" loading="lazy"><figcaption><h3>4.000 m² de verdeață</h3><p>Gazon, alei și loc de stat la soare.</p></figcaption></figure>
+      </div>
+      <div class="more">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v10M19 10v10M8 20v-5h8v5"/></svg><span><h3>Foișor cu mini-bucătărie</h3><p>Cu mese și scaune, pentru mesele luate împreună.</p></span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-2 6H6L4 9Z"/><path d="M8 15l-2 6M16 15l2 6M9 5c0 1 1 1 1 2M13 4c0 1.2 1 1.2 1 2.4"/></svg><span><h3>Grătar</h3><p>Pentru serile cu prieteni sau familia.</p></span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8Z"/><path d="M5 21h14"/></svg><span><h3>Loc de foc</h3><p>Pentru povești spuse în jurul focului.</p></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seasons" id="galerie">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Anotimpuri</div>
+          <h2 class="h2">Același loc, patru feluri de liniște.</h2>
+        </div>
+        <div class="chips" role="group" aria-label="Filtrează după anotimp">
+          <button class="chip" type="button" data-f="toate" aria-pressed="true">Toate</button>
+          <button class="chip" type="button" data-f="vara" aria-pressed="false">Vara</button>
+          <button class="chip" type="button" data-f="toamna" aria-pressed="false">Toamna</button>
+          <button class="chip" type="button" data-f="iarna" aria-pressed="false">Iarna</button>
+          <button class="chip" type="button" data-f="seara" aria-pressed="false">Seara</button>
+        </div>
+      </div>
+      <div class="grid">
+        <button type="button" data-s="toamna" data-cap="Cabanele, toamna"><img src="img/toamna-1600.webp" srcset="img/toamna-800.webp 800w, img/toamna-1600.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1200" height="1600" alt="Cabanele din lemn într-o zi de toamnă" loading="lazy"><span>Toamna</span></button>
+        <button type="button" data-s="seara" data-cap="Seara, lângă terasă"><img src="img/luna-1600.webp" srcset="img/luna-800.webp 800w, img/luna-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1600" height="1200" alt="Lună plină deasupra terasei luminate de ghirlande" loading="lazy"><span>Seara</span></button>
+        <button type="button" data-s="iarna" data-cap="Cabană în zăpadă"><img src="img/iarna-1600.webp" srcset="img/iarna-800.webp 800w, img/iarna-1600.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1200" height="1600" alt="Cabană din lemn cu ferestre mari, în zăpadă" loading="lazy"><span>Iarna</span></button>
+        <button type="button" data-s="vara" data-cap="Terasa"><img src="img/terasa-1600.webp" srcset="img/terasa-800.webp 800w, img/terasa-1600.webp 1341w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1341" height="1173" alt="Terasa mare din lemn cu mese și ghirlande de lumini" loading="lazy"><span>Vara</span></button>
+        <button type="button" data-s="toamna" data-cap="Dealurile din jur"><img src="img/dealuri-1600.webp" srcset="img/dealuri-800.webp 800w, img/dealuri-1600.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1200" height="1600" alt="Dealuri împădurite în culori de toamnă" loading="lazy"><span>Toamna</span></button>
+        <button type="button" data-s="iarna" data-cap="Priveliște de iarnă"><img src="img/iarna2-1600.webp" srcset="img/iarna2-800.webp 800w, img/iarna2-1600.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1200" height="1600" alt="Copaci acoperiți de zăpadă, văzuți de pe o terasă" loading="lazy"><span>Iarna</span></button>
+        <button type="button" data-s="toamna" data-cap="Treptele spre cabane"><img src="img/trepte-1600.webp" srcset="img/trepte-800.webp 800w, img/trepte-1600.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1200" height="1600" alt="Trepte din lemn spre o cabană, cu trandafiri galbeni" loading="lazy"><span>Toamna</span></button>
+        <button type="button" data-s="seara" data-cap="Cabana, seara"><img src="img/noapte-1600.webp" srcset="img/noapte-800.webp 800w, img/noapte-1600.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1200" height="1600" alt="Cabană din lemn luminată de ghirlande, seara" loading="lazy"><span>Seara</span></button>
+        <button type="button" data-s="iarna" data-cap="Grădina în zăpadă"><img src="img/iarna3-1600.webp" srcset="img/iarna3-800.webp 800w, img/iarna3-1600.webp 1031w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1031" height="1600" alt="Gard din lemn și pădure albă după ninsoare" loading="lazy"><span>Iarna</span></button>
+        <button type="button" data-s="vara" data-cap="Aleea dintre cabane"><img src="img/gradina-1600.webp" srcset="img/gradina-800.webp 800w, img/gradina-1600.webp 1086w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 400px" width="1086" height="1448" alt="Alee de pietriș printre gazon, lângă o cabană" loading="lazy"><span>Vara</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="recenzii">
+    <div class="wrap rv">
+      <div>
+        <div class="eyebrow">Ce spun oaspeții</div>
+        <h2 class="h2">Recenziile sunt pe Google.</h2>
+        <p class="sub">Citiți părerile celor care au stat la noi sau lăsați-ne și voi o recenzie după sejur.</p>
+      </div>
+      <a class="btn btn-rv" href="https://share.google/qw5WhfYB72D7ZZC37" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8Z"/></svg>Citește recenziile pe Google ↗</a>
+    </div>
+  </section>
+
+  <section class="guide" id="ghid">
+    <div class="wrap">
+      <div class="eyebrow">Ghidul tău Salt Cabins</div>
+      <h2 class="h2">Ce merită văzut în jur.</h2>
+      <p class="sub">Articole despre Ocnele Mari și împrejurimi, cu informații verificate și surse la final.</p>
+      <div class="posts">
+<!--POSTS-->
+        <a class="post" href="salina-ocnele-mari.html"><span class="tag">Ocnele Mari</span><h3>Salina Ocnele Mari: ce să știți înainte de vizită</h3><p>Biserica subterană, temperatura din salină și de unde aflați programul.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="evantaiul-ocnele-mari.html"><span class="tag">Natură</span><h3>Evantai (Râpa Corbilor) din Ocnele Mari</h3><p>Formațiunea de tuf din Rezervația Naturală Ocnele Mari.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="manastiri-langa-ocnele-mari.html"><span class="tag">Mănăstiri</span><h3>Mănăstiri lângă Ocnele Mari: Govora, Cozia și Hurezi</h3><p>Trei mănăstiri istorice din Vâlcea și cât de departe sunt.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="ceramica-de-horezu.html"><span class="tag">Tradiții</span><h3>Ceramica de Horezu: ce este și unde o găsiți</h3><p>Meșteșugul din patrimoniul UNESCO, zona olarilor din Horezu și târgul „Cocoșul de Hurez”.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="ce-vizitezi-in-ramnicu-valcea.html"><span class="tag">Orașe</span><h3>Ce vizitezi în Râmnicu Vâlcea: muzee, parcuri și biserici</h3><p>Muzeul Satului de la Bujoreni, Parcul Zăvoi, Casa Simian și alte locuri din oraș.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="strand-ocnele-mari-apa-sarata.html"><span class="tag">Vara</span><h3>Ștrandurile cu apă sărată din Ocnele Mari și Ocnița</h3><p>Ștrandul „fără fund”, ștrandul Alb-Albastru de la Ocnița și ce e bine să știți înainte.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="ocnele-mari-iarna.html"><span class="tag">Iarna</span><h3>Ce faci în Ocnele Mari iarna</h3><p>Salina cu patinoar și biserică subterană, Muzeul Satului de la Bujoreni și plimbări prin zonă.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="istoria-ocnele-mari.html"><span class="tag">Istorie</span><h3>Ocnele Mari, orașul sării: o scurtă istorie</h3><p>De la situl dacic Buridava la cele mai mari saline din Țara Românească.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="baile-govora.html"><span class="tag">Stațiuni</span><h3>Băile Govora: ce vizitezi în stațiune</h3><p>Parcul central, Hotelul Palace, apele cu iod și mănăstirile din apropiere.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="calimanesti-caciulata-valea-oltului.html"><span class="tag">Stațiuni</span><h3>Călimănești-Căciulata și Valea Oltului: ce vizitezi</h3><p>Mănăstirea Cozia, schitul Ostrov, castrul roman Arutela și Defileul Oltului.</p><span class="go">Citește articolul →</span></a>
+        <a class="post" href="trasee-montane-cozia-buila.html"><span class="tag">Trasee</span><h3>Trasee în natură lângă Ocnele Mari: Cozia și Buila-Vânturarița</h3><p>Trasee marcate în Parcul Național Cozia, Buila-Vânturarița și sfaturi de siguranță pentru munte.</p><span class="go">Citește articolul →</span></a>
+<!--/POSTS-->
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <svg class="leafs" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 5C20 25 15 60 50 95 85 60 80 25 50 5Zm0 10v75"/></svg>
+    <div class="wrap box">
+      <div>
+        <div class="eyebrow">Rezervare rapidă</div>
+        <h2 class="h2">Spuneți-ne când veniți.</h2>
+        <p class="sub">Completați formularul, apoi trimiteți cererea pe WhatsApp. Vă răspundem noi cu toate detaliile.</p>
+        <form class="book" id="book" novalidate>
+          <div class="row2">
+            <label for="fIn">Sosire<input type="date" id="fIn" name="sosire" required></label>
+            <label for="fOut">Plecare<input type="date" id="fOut" name="plecare" required></label>
+          </div>
+          <div class="row2">
+            <label for="fPers">Persoane<select id="fPers" name="persoane" required>
+              <option value="">Alegeți</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select></label>
+            <label for="fName">Numele dvs.<input type="text" id="fName" name="nume" autocomplete="name" placeholder="Opțional"></label>
+          </div>
+          <label for="fMsg">Mesaj<textarea id="fMsg" name="mesaj" rows="2" placeholder="Opțional: întrebări, ocazie specială"></textarea></label>
+          <p class="sum" id="fSum" aria-live="polite">Alegeți datele și numărul de persoane.</p>
+          <p class="err" id="fErr" role="alert" hidden></p>
+          <div class="cta">
+            <a class="btn btn-wa" id="fSend" href="https://wa.me/40758285015" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Trimite cererea pe WhatsApp</a>
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Sl%C4%83tioarele%202%2C%20Ocnele%20Mari%2C%20V%C3%A2lcea" target="_blank" rel="noopener">Vezi pe hartă ↗</a>
+          </div>
+          <p class="fine">Cererea nu este o rezervare confirmată. Rezervarea e confirmată după răspunsul nostru pe WhatsApp. Capacitatea totală este de până la 10 persoane.</p>
+        </form>
+      </div>
+      <dl class="info">
+        <div><dt>WhatsApp și telefon</dt><dd><span id="tel">0758 285 015</span><button class="copy" type="button" id="copyTel" aria-label="Copiază numărul de telefon">Copiază</button></dd></div>
+        <div><dt>Adresă</dt><dd>Slătioarele 2, Ocnele Mari, județul Vâlcea</dd></div>
+        <div><dt>Urmăriți-ne</dt><dd class="soc"><a class="ig" href="https://www.instagram.com/saltcabins" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@saltcabins</a><a class="ig" href="https://www.tiktok.com/@saltcabins" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.9-1.2v6.2a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3Z"/></svg>TikTok</a><a class="ig" href="https://www.facebook.com/share/1QXUMGG579/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"/></svg>Facebook</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
   <div class="wrap">
-    <div class="gallery">
-      <figure class="w2 h2"><img src="img/dormitor2.jpg" alt="Pat dublu cu tăblie din lemn și lampă" loading="lazy"></figure>
-      <figure><img src="img/baie.jpg" alt="Baie proprie cu cabină de duș" loading="lazy"></figure>
-      <figure><img src="img/terasa.jpg" alt="Terasa căbănuței cu două scaune" loading="lazy"></figure>
-      <figure class="w2"><img src="img/gradina.jpg" alt="Căbănuțe în soare, cu alei de pietriș" loading="lazy"></figure>
-    </div>
+    <span>© Salt Cabins • Ocnele Mari, Vâlcea • <a href="politica-cookies.html">Politica de cookies și confidențialitate</a></span>
+    <span>Rezervări pe WhatsApp: 0758 285 015 • <a href="https://www.instagram.com/saltcabins" target="_blank" rel="noopener">Instagram</a> • <a href="https://www.tiktok.com/@saltcabins" target="_blank" rel="noopener">TikTok</a> • <a href="https://www.facebook.com/share/1QXUMGG579/" target="_blank" rel="noopener">Facebook</a></span>
   </div>
-</section>
+</footer>
 
-<section id="foisor" style="background:var(--card);border-block:1px solid var(--line)">
-  <div class="wrap split rev">
-    <div class="media"><img src="img/foisor.jpg" alt="Foișorul comun cu terasă mare și ghirlande de lumini" loading="lazy"></div>
-    <div>
-      <div class="kicker">Foișorul comun</div>
-      <h2>Un loc la masă pentru tot grupul</h2>
-      <p class="lead">Veniți cu familia sau cu prietenii? În foișorul comun gătiți, mâncați împreună și stați seara pe terasa mare.</p>
-      <ul class="feat">
-        <li>Cuptor și airfryer</li><li>Aparat de cafea cu capsule</li><li>Mașină de spălat vase</li><li>Frigider mare</li><li>Tacâmuri, pahare, farfurii</li><li>Mese, scaune, 3 fotolii</li><li>TV</li><li>Terasă mare</li>
-      </ul>
-    </div>
+<a class="btn btn-wa fab openbk" href="#contact" aria-label="Deschide formularul de rezervare"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Rezervă</a>
+
+<a class="totop" id="totop" href="#acasa" aria-label="Înapoi sus" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<dialog class="bk" id="bk" aria-labelledby="bkTitle">
+  <div class="bk-in">
+    <button class="close" type="button" id="bkClose" aria-label="Închide formularul">×</button>
+    <div class="eyebrow">Rezervare rapidă</div>
+    <h2 id="bkTitle">Spuneți-ne când veniți.</h2>
+    <div id="bkSlot"></div>
   </div>
-  <div class="wrap">
-    <div class="gallery">
-      <figure class="w2"><img src="img/foisor_interior.jpg" alt="Interiorul foișorului cu masa lungă și bucătăria" loading="lazy"></figure>
-      <figure class="w2"><img src="img/foisor_vedere.jpg" alt="Masă pe terasa foișorului, cu priveliște spre dealuri" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
+</dialog>
 
-<section id="ciubar">
-  <div class="wrap">
-    <div class="kicker">Afară</div>
-    <h2>Ciubăr, foc de tabără și grătar</h2>
-    <p class="lead">Pe un teren de 4.000 m², cu loc destul pentru seri lungi afară.</p>
-    <div class="cards">
-      <div class="card"><div class="ph"><img src="img/ciubar.jpg" alt="Ciubărul în aer liber, cu foișorul în spate" loading="lazy"></div><div class="tx"><h3>Ciubărul</h3><p>Ciubăr în aer liber, pe proprietate. Pentru detalii, scrieți-ne pe WhatsApp.</p></div></div>
-      <div class="card"><div class="ph"><img src="img/foc.jpg" alt="Foc de tabără cu ceaun" loading="lazy"></div><div class="tx"><h3>Focul de tabără</h3><p>Loc amenajat pentru foc de tabără, cu ceaun. Avem și grătar.</p></div></div>
-      <div class="card"><div class="ph"><img src="img/iarna.jpg" alt="Căbănuță acoperită de zăpadă iarna" loading="lazy"></div><div class="tx"><h3>În orice anotimp</h3><p>Vara la umbra pădurii, iarna cu zăpadă și luminițe.</p></div></div>
-    </div>
-  </div>
-</section>
+<dialog class="lb" id="lb" aria-label="Fotografie mărită">
+  <button class="close" type="button" id="lbClose" aria-label="Închide">×</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">Bine de știut</div>
-    <h2>Informații practice</h2>
-    <div class="info">
-      <div><b>12:00</b><span>Check-in, de la ora</span></div>
-      <div><b>10:00</b><span>Check-out, până la ora</span></div>
-      <div><b>Cash</b><span>Modalitatea de plată</span></div>
-      <div><b>Gratuit</b><span>Wi-Fi și parcare</span></div>
-    </div>
-    <p class="lead" style="margin-top:18px;font-size:16px">Pe proprietate se fumează doar în locurile special amenajate.</p>
-  </div>
-</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Salt Cabins",
+"description":"Cinci cabane din lemn în mijlocul naturii, în Ocnele Mari, Vâlcea, pentru până la 10 persoane, cu baie proprie, terasă, ciubăr, foișor și 4.000 m² de spațiu verde.",
+"telephone":"+40758285015","sameAs":["https://www.instagram.com/saltcabins","https://www.tiktok.com/@saltcabins","https://www.facebook.com/share/1QXUMGG579/"],"image":"https://saltcabins.ro/img/og.jpg","url":"https://saltcabins.ro/","numberOfRooms":5,
+"address":{"@type":"PostalAddress","streetAddress":"Slătioarele 2","addressLocality":"Ocnele Mari","addressRegion":"Vâlcea","addressCountry":"RO"},
+"amenityFeature":[
+{"@type":"LocationFeatureSpecification","name":"Baie proprie","value":true},
+{"@type":"LocationFeatureSpecification","name":"Terasă","value":true},
+{"@type":"LocationFeatureSpecification","name":"Minifrigider","value":true},
+{"@type":"LocationFeatureSpecification","name":"TV","value":true},
+{"@type":"LocationFeatureSpecification","name":"Aer condiționat","value":true},
+{"@type":"LocationFeatureSpecification","name":"Ciubăr","value":true},
+{"@type":"LocationFeatureSpecification","name":"Grătar","value":true},
+{"@type":"LocationFeatureSpecification","name":"Foișor cu mini-bucătărie","value":true},
+{"@type":"LocationFeatureSpecification","name":"Loc de foc","value":true}]}
+</script>
+<script>
+(function(){
+  var top=document.getElementById('top');
+  var toTop=document.getElementById('totop'), menu=document.getElementById('menu'), burger=document.getElementById('burger');
+  function onScroll(){top.classList.toggle('solid',window.scrollY>40||!menu.hidden); toTop.hidden=window.scrollY<700;}
+  burger.addEventListener('click',function(){var open=menu.hidden; menu.hidden=!open; burger.setAttribute('aria-expanded',open?'true':'false'); burger.setAttribute('aria-label',open?'Închide meniul':'Deschide meniul'); onScroll();});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.hidden=true;burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Deschide meniul');onScroll();});});
+  var links=document.querySelectorAll('nav.links a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(sec){io.observe(sec);});
+  }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+  var chips=document.querySelectorAll('.chip'), items=document.querySelectorAll('.grid button');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+    var f=c.dataset.f; items.forEach(function(it){it.hidden=!(f==='toate'||it.dataset.s===f);});
+  });});
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
+  items.forEach(function(b){b.addEventListener('click',function(){
+    var i=b.querySelector('img'); img.src=i.src; img.alt=i.alt; cap.textContent=b.dataset.cap||'';
+    if(lb.showModal) lb.showModal();
+  });});
+  document.getElementById('lbClose').addEventListener('click',function(){lb.close();});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+  // rezervare rapida
+  var fIn=document.getElementById('fIn'),fOut=document.getElementById('fOut'),fPers=document.getElementById('fPers'),fName=document.getElementById('fName'),fMsg=document.getElementById('fMsg'),fSum=document.getElementById('fSum'),fErr=document.getElementById('fErr'),fSend=document.getElementById('fSend');
+  var LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function parse(v){if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function ro(d){return d.getDate()+' '+LUNI[d.getMonth()]+' '+d.getFullYear();}
+  var today=new Date();today.setHours(0,0,0,0);fIn.min=iso(today);fOut.min=iso(new Date(today.getTime()+864e5));
+  var tried=false;
+  function check(){
+    var a=parse(fIn.value),b=parse(fOut.value),p=fPers.value,errs=[];
+    [fIn,fOut,fPers].forEach(function(x){x.removeAttribute('aria-invalid');});
+    if(!a){errs.push('Alegeți data sosirii.');fIn.setAttribute('aria-invalid','true');}
+    else if(a<today){errs.push('Data sosirii nu poate fi în trecut.');fIn.setAttribute('aria-invalid','true');}
+    if(!b){errs.push('Alegeți data plecării.');fOut.setAttribute('aria-invalid','true');}
+    else if(a&&b<=a){errs.push('Data plecării trebuie să fie după data sosirii.');fOut.setAttribute('aria-invalid','true');}
+    if(!p){errs.push('Alegeți numărul de persoane.');fPers.setAttribute('aria-invalid','true');}
+    return {a:a,b:b,p:p,errs:errs};
+  }
+  function update(){
+    var r=check();
+    if(r.a&&r.b&&r.b>r.a){var n=Math.round((r.b-r.a)/864e5);fSum.textContent=n+(n===1?' noapte':' nopți')+(r.p?' • '+r.p+(r.p==='1'?' persoană':' persoane'):'');}
+    else fSum.textContent='Alegeți datele și numărul de persoane.';
+    if(r.a&&(!fOut.value||parse(fOut.value)<=r.a)){fOut.min=iso(new Date(r.a.getTime()+864e5));}
+    var t='Bună ziua! Aș dori o rezervare la Salt Cabins.';
+    if(r.a)t+='\nSosire: '+ro(r.a);
+    if(r.b)t+='\nPlecare: '+ro(r.b);
+    if(r.a&&r.b&&r.b>r.a){var n2=Math.round((r.b-r.a)/864e5);t+='\nNopți: '+n2;}
+    if(r.p)t+='\nPersoane: '+r.p;
+    if(fName.value.trim())t+='\nNume: '+fName.value.trim();
+    if(fMsg.value.trim())t+='\nMesaj: '+fMsg.value.trim();
+    fSend.href='https://wa.me/40758285015?text='+encodeURIComponent(t);
+    if(!fErr.hidden){fErr.textContent=r.errs.join(' ');fErr.hidden=!r.errs.length;}
+    return r;
+  }
+  [fIn,fOut,fPers,fName,fMsg].forEach(function(x){x.addEventListener('input',update);x.addEventListener('change',update);});
+  fSend.addEventListener('click',function(e){tried=true;document.getElementById('book').classList.add('tried');var r=update();if(r.errs.length){e.preventDefault();fErr.textContent=r.errs.join(' ');fErr.hidden=false;var first=document.querySelector('.book [aria-invalid="true"]');if(first)first.focus();}});
+  document.getElementById('book').addEventListener('submit',function(e){e.preventDefault();fSend.click();});
+  update();
 
-<section id="locatie" style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">Locație</div>
-    <h2>Strada Slătioarele 2, Ocnele Mari</h2>
-    <p class="lead">Lângă Ocnița, în județul Vâlcea. <a href="https://www.google.com/maps?cid=10594992471402488590">Deschideți în Google Maps</a>.</p>
-    <div class="map"><iframe title="Harta Salt Cabins" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Salt%20Cabins%2C%20Strada%20Sl%C4%83tioarele%202%2C%20Ocnele%20Mari&output=embed"></iframe></div>
-  </div>
-</section>
+  // butoanele Rezerva deschid formularul in fereastra
+  var bk=document.getElementById('bk'),slot=document.getElementById('bkSlot'),form=document.getElementById('book'),home=form.parentNode,after=form.nextSibling;
+  function openBk(e){
+    if(!bk.showModal)return; // fara suport: link-ul duce la sectiunea Rezervare
+    e.preventDefault(); slot.appendChild(form); bk.showModal(); setTimeout(function(){fIn.focus();},50);
+    menu.hidden=true; burger.setAttribute('aria-expanded','false');
+  }
+  document.querySelectorAll('.openbk').forEach(function(a){a.addEventListener('click',openBk);});
+  bk.addEventListener('close',function(){home.insertBefore(form,after);});
+  document.getElementById('bkClose').addEventListener('click',function(){bk.close();});
+  bk.addEventListener('click',function(e){if(e.target===bk)bk.close();});
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="kicker">Rezervări</div>
-    <h2>Scrieți-ne și vă răspundem repede</h2>
-    <p class="lead">Spuneți-ne perioada și câte persoane sunteți, iar noi vă confirmăm disponibilitatea.</p>
-    <div class="btns">
-      <a class="btn wa" href="https://wa.me/40758285015?text=Bun%C4%83%20ziua!%20A%C8%99%20dori%20informa%C8%9Bii%20despre%20cazare%20la%20Salt%20Cabins.">WhatsApp</a>
-      <a class="btn call" href="tel:+40758285015">Sunați: 0758 285 015</a>
-      <a class="btn call" href="https://www.instagram.com/saltcabins">Instagram</a>
-    </div>
-  </div>
-</section>
+  var btn=document.getElementById('copyTel');
+  btn.addEventListener('click',function(){
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('tel'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selectat';}
+    try{navigator.clipboard.writeText('0758285015').then(function(){btn.textContent='Copiat';setTimeout(function(){btn.textContent='Copiază';},1800);},sel);}catch(e){sel();}
+  });
+})();
+</script>
 
-<footer>© Salt Cabins · Strada Slătioarele 2, Ocnele Mari, Vâlcea</footer>
-
-<a class="float" href="https://wa.me/40758285015" aria-label="Scrieți-ne pe WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
 </body>
 </html>

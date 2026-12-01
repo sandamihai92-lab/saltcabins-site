@@ -291,6 +291,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 
 .fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
 @media (max-width:900px){.fab{display:inline-flex}}
+.hero .wrap{padding-top:calc(6.2rem + env(safe-area-inset-top,0px))}
+.fab{transition:opacity .25s ease,transform .25s ease}
+.fab.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+@media (max-width:360px){.top .right .btn{display:none}}
+.copy{min-height:36px;padding:.45rem .9rem}
+@media (max-width:900px){footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -519,6 +525,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
       </div>
       <dl class="info">
         <div><dt>WhatsApp și telefon</dt><dd><span id="tel">0758 285 015</span><button class="copy" type="button" id="copyTel" aria-label="Copiază numărul de telefon">Copiază</button></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:contact@saltcabins.ro">contact@saltcabins.ro</a></dd></div>
         <div><dt>Adresă</dt><dd>Strada Slătioarele 2, Ocnele Mari, județul Vâlcea</dd></div>
         <div><dt>Urmăriți-ne</dt><dd class="soc"><a class="ig" href="https://www.instagram.com/saltcabins" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@saltcabins</a><a class="ig" href="https://www.tiktok.com/@saltcabins" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.9-1.2v6.2a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3Z"/></svg>TikTok</a><a class="ig" href="https://www.facebook.com/share/1QXUMGG579/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"/></svg>Facebook</a></dd></div>
       </dl>
@@ -529,7 +536,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <footer>
   <div class="wrap">
     <span>© Salt Cabins • Ocnele Mari, Vâlcea • <a href="politica-cookies.html">Politica de cookies și confidențialitate</a></span>
-    <span>Rezervări pe WhatsApp: 0758 285 015 • <a href="https://www.instagram.com/saltcabins" target="_blank" rel="noopener">Instagram</a> • <a href="https://www.tiktok.com/@saltcabins" target="_blank" rel="noopener">TikTok</a> • <a href="https://www.facebook.com/share/1QXUMGG579/" target="_blank" rel="noopener">Facebook</a></span>
+    <span>Rezervări pe WhatsApp: 0758 285 015 • <a href="mailto:contact@saltcabins.ro">contact@saltcabins.ro</a> • <a href="https://www.instagram.com/saltcabins" target="_blank" rel="noopener">Instagram</a> • <a href="https://www.tiktok.com/@saltcabins" target="_blank" rel="noopener">TikTok</a> • <a href="https://www.facebook.com/share/1QXUMGG579/" target="_blank" rel="noopener">Facebook</a></span>
   </div>
 </footer>
 
@@ -555,7 +562,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Salt Cabins",
 "description":"Cinci cabane din lemn în mijlocul naturii, în Ocnele Mari, Vâlcea, pentru până la 10 persoane, cu baie proprie, terasă, ciubăr, foișor și 4.000 m² de spațiu verde.",
-"telephone":"+40758285015","sameAs":["https://www.instagram.com/saltcabins","https://www.tiktok.com/@saltcabins","https://www.facebook.com/share/1QXUMGG579/"],"image":"https://saltcabins.ro/img/og.jpg","url":"https://saltcabins.ro/","numberOfRooms":5,"checkinTime":"12:00","checkoutTime":"10:00","paymentAccepted":"Cash","smokingAllowed":false,
+"telephone":"+40758285015","email":"contact@saltcabins.ro","sameAs":["https://www.instagram.com/saltcabins","https://www.tiktok.com/@saltcabins","https://www.facebook.com/share/1QXUMGG579/"],"image":"https://saltcabins.ro/img/og.jpg","url":"https://saltcabins.ro/","numberOfRooms":5,"checkinTime":"12:00","checkoutTime":"10:00","paymentAccepted":"Cash","smokingAllowed":false,
 "address":{"@type":"PostalAddress","streetAddress":"Strada Slătioarele 2","addressLocality":"Ocnele Mari","addressRegion":"Vâlcea","addressCountry":"RO"},
 "amenityFeature":[
 {"@type":"LocationFeatureSpecification","name":"Baie proprie","value":true},
@@ -655,6 +662,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 })();
 </script>
 
+<script>(function(){var f=document.querySelector('.fab'),h=document.querySelector('.hero');if(!f||!h||!('IntersectionObserver'in window))return;f.classList.add('hide');new IntersectionObserver(function(e){f.classList.toggle('hide',e[0].isIntersecting)},{threshold:.35}).observe(h)})();</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fb7bd13d2d5044fa93c9baf8d37ff4e1"}'></script>
 </body>
 </html>

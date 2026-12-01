@@ -312,6 +312,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 .score .plat{display:inline-flex;align-items:center;gap:.5rem}
 .score .plat svg{width:18px;height:18px;color:var(--moss)}
 .score .val{font-size:2.3rem}
+.foisor{padding-block:clamp(3rem,6vw,4.5rem)}
+.foisor .inside-grid{margin-top:2rem;grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.foisor .inside-grid{grid-template-columns:repeat(2,1fr)}.foisor .inside-grid figure:last-child{grid-column:auto}.foisor .inside-grid figure:last-child img{aspect-ratio:4/5}}
+.fo-h{font-size:1.4rem;margin-top:2.4rem}
+ul.amen3{grid-template-columns:repeat(3,1fr);column-gap:1.6rem}
+@media (max-width:860px){ul.amen3{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){ul.amen3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -323,6 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     <a class="logo" href="#acasa"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 26 12 12l5 7 4-5 8 12Z"/><path d="M16 4v6M13 7l3-3 3 3"/></svg>SALT CABINS</a>
     <nav class="links" aria-label="Secțiuni">
       <a href="#cabane">Căbănuțele</a>
+      <a href="#foisor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v10M19 10v10M3 20h18M9 20v-6h6v6"/></svg>Foișorul</a>
       <a href="#afara">În aer liber</a>
       <a href="#galerie">Anotimpuri</a>
       <a href="#intrebari">Întrebări</a>
@@ -418,6 +426,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     </div>
   </section>
 
+  <section class="foisor" id="foisor">
+    <div class="wrap">
+      <div class="eyebrow">Spațiu comun pentru toți oaspeții</div>
+      <h2 class="h2">Foișorul: aici mâncați, stați și vă strângeți cu toții.</h2>
+      <p class="sub">Foișorul este spațiul comun al căbănuțelor, deschis tuturor oaspeților. Aici puteți găti și mânca la masa lungă din interior, vă puteți relaxa în fotolii sau puteți sta afară, pe terasa mare, cu mese și scaune.</p>
+      <div class="inside-grid"><figure><img src="img/foisor-terasa-1600.webp" srcset="img/foisor-terasa-480.webp 480w, img/foisor-terasa-800.webp 800w, img/foisor-terasa-1600.webp 1341w" sizes="(max-width: 860px) 50vw, 320px" alt="Foișorul din lemn cu uși mari de sticlă, ghirlande de lumini și terasa mare cu mese" loading="lazy" width="1341" height="1173"><figcaption>Foișorul și terasa mare</figcaption></figure><figure><img src="img/foisor-masa-1600.webp" srcset="img/foisor-masa-480.webp 480w, img/foisor-masa-800.webp 800w, img/foisor-masa-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 320px" alt="Masa lungă din foișor, cu scaune pentru tot grupul, TV pe perete și tavan cu grinzi de lemn" loading="lazy" width="1600" height="1400"><figcaption>Masa pentru tot grupul</figcaption></figure><figure><img src="img/foisor-bucatarie-1600.webp" srcset="img/foisor-bucatarie-480.webp 480w, img/foisor-bucatarie-800.webp 800w, img/foisor-bucatarie-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 320px" alt="Interiorul foișorului cu masa lungă și colțul de bucătărie în spate" loading="lazy" width="1600" height="1400"><figcaption>Colțul de bucătărie</figcaption></figure><figure><img src="img/foisor-usi-1600.webp" srcset="img/foisor-usi-480.webp 480w, img/foisor-usi-800.webp 800w, img/foisor-usi-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 320px" alt="Ușile mari de sticlă ale foișorului, deschise spre terasă" loading="lazy" width="1600" height="1400"><figcaption>Uși de sticlă spre terasă</figcaption></figure></div>
+      <h3 class="fo-h">Ce găsiți în foișor</h3>
+      <ul class="amen amen3">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 14h10"/></svg>Cuptor</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7Z"/><path d="M9 8V5h6v3M10 13h4"/></svg>Airfryer</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg>Aparat de cafea cu capsule</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><circle cx="12" cy="14" r="3.5"/></svg>Mașină de spălat vase</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></svg>Frigider mare</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2 6 0 8v10"/></svg>Tacâmuri, pahare și farfurii</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>TV</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M6 10v10M18 10v10M9 10V6h6v4"/></svg>Mese și scaune pentru tot grupul</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3"/><path d="M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5H4Z"/><path d="M6 17v2M18 17v2"/></svg>3 fotolii</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v10M19 10v10M3 20h18M8 10V6h8v4"/></svg>Terasă mare</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="out" id="afara">
     <svg class="hills-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 50 C220 20 380 26 560 44 C740 62 900 28 1080 26 C1260 24 1360 46 1440 42 V80 H0Z"/></svg>
     <div class="wrap">
@@ -430,7 +460,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
         <figure><img src="img/gradina-1600.webp" srcset="img/gradina-480.webp 480w, img/gradina-800.webp 800w, img/gradina-1600.webp 1086w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 600px" width="1086" height="1448" alt="Alee de pietriș printre gazon și brazi tineri, lângă o căbănuță" loading="lazy"><figcaption><h3>4.000 m² de verdeață</h3><p>Gazon, alei și loc de stat la soare.</p></figcaption></figure>
       </div>
       <div class="more">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v10M19 10v10M8 20v-5h8v5"/></svg><span><h3>Foișor cu mini-bucătărie</h3><p>Cu cuptor, airfryer, aparat de cafea cu capsule, mașină de spălat vase, frigider mare, mese și scaune pentru tot grupul.</p></span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v10M19 10v10M8 20v-5h8v5"/></svg><span><h3>Foișor cu mini-bucătărie</h3><p>Spațiul comun, cu colț de bucătărie și terasă mare. <a href="#foisor">Vedeți poze și dotări</a>.</p></span></div>
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-2 6H6L4 9Z"/><path d="M8 15l-2 6M16 15l2 6M9 5c0 1 1 1 1 2M13 4c0 1.2 1 1.2 1 2.4"/></svg><span><h3>Grătar</h3><p>Pentru serile cu prietenii sau cu familia.</p></span></div>
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8Z"/><path d="M5 21h14"/></svg><span><h3>Loc de foc</h3><p>Pentru povești spuse în jurul focului.</p></span></div>
       </div>

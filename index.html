@@ -295,6 +295,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 @media (max-width:360px){.top .right .btn{display:none}}
 .copy{min-height:36px;padding:.45rem .9rem}
 @media (max-width:900px){footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.score{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.4rem;text-decoration:none;color:var(--fg);transition:transform .2s ease,border-color .2s ease}
+.score:hover{transform:translateY(-2px);border-color:var(--moss)}
+.score .plat{font-family:var(--label);font-weight:700;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.score .val{font-family:var(--display);font-size:2.9rem;line-height:1;color:var(--forest);margin-top:.3rem}
+.score .val small{font-size:1.1rem;color:var(--muted);margin-left:.15rem}
+.score .stars{display:flex;gap:2px}.score .stars svg{width:18px;height:18px;fill:var(--leaf)}
+.score .lbl{font-family:var(--label);font-weight:700;font-size:.85rem;color:var(--forest);background:var(--mist);border-radius:999px;padding:.15rem .6rem}
+.score .cnt{font-size:.95rem;color:var(--muted)}
+.score .see{font-family:var(--label);font-weight:600;font-size:.85rem;color:var(--bark);margin-top:.4rem}
+.upd{color:var(--muted);font-size:.92rem;margin-top:1.2rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .score .val,:root:not([data-theme="light"]) .score .lbl{color:var(--fg)}}
+:root[data-theme="dark"] .score .val,:root[data-theme="dark"] .score .lbl{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -460,13 +473,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   </section>
 
   <section class="reviews" id="recenzii">
-    <div class="wrap rv">
-      <div>
-        <div class="eyebrow">Ce spun oaspeții</div>
-        <h2 class="h2">Recenziile sunt pe Google.</h2>
-        <p class="sub">Citiți părerile celor care au stat la noi sau lăsați-ne și voi o recenzie după sejur.</p>
+    <div class="wrap">
+      <div class="eyebrow">Ce spun oaspeții</div>
+      <h2 class="h2">Note mari pe toate platformele.</h2>
+      <p class="sub">Notele de mai jos sunt cele afișate public pe fiecare platformă. Le puteți verifica oricând.</p>
+      <div class="scores">
+        <a class="score" href="https://www.google.com/maps/search/?api=1&amp;query=Salt%20Cabins%20Ocnele%20Mari&amp;query_place_id=ChIJz0-t1OZBTUcRDiPin4T5CJM" target="_blank" rel="noopener" aria-label="Google Maps: nota 5,0 din 5, din 19 recenzii. Deschide recenziile.">
+          <span class="plat">Google Maps</span>
+          <span class="val">5,0<small>/5</small></span><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg></span>
+          <span class="cnt">19 recenzii</span>
+          <span class="see">Vezi recenziile ↗</span>
+        </a>
+        <a class="score" href="https://www.booking.com/hotel/ro/salt-cabins.html#tab-reviews" target="_blank" rel="noopener" aria-label="Booking.com: nota 9,7 din 10, Excepțional, din 24 de recenzii. Deschide recenziile.">
+          <span class="plat">Booking.com</span>
+          <span class="val">9,7<small>/10</small></span><span class="lbl">Excepțional</span>
+          <span class="cnt">24 de recenzii</span>
+          <span class="see">Vezi recenziile ↗</span>
+        </a>
+        <a class="score" href="https://www.airbnb.com/rooms/1690427726200641713#reviews" target="_blank" rel="noopener" aria-label="Airbnb: nota 5,0 din 5, din 2 recenzii, ambele de 5 stele. Deschide recenziile.">
+          <span class="plat">Airbnb</span>
+          <span class="val">5,0<small>/5</small></span><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg></span>
+          <span class="cnt">2 recenzii, ambele de 5 stele</span>
+          <span class="see">Vezi recenziile ↗</span>
+        </a>
       </div>
-      <a class="btn btn-rv" href="https://share.google/qw5WhfYB72D7ZZC37" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8Z"/></svg>Citește recenziile pe Google ↗</a>
+      <p class="upd">Note verificate în decembrie 2026. După sejur, ne bucurăm dacă ne lăsați și voi o <a href="https://share.google/qw5WhfYB72D7ZZC37" target="_blank" rel="noopener">recenzie pe Google</a>.</p>
     </div>
   </section>
 

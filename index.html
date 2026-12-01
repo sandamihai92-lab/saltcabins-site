@@ -308,6 +308,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 .upd{color:var(--muted);font-size:.92rem;margin-top:1.2rem}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .score .val,:root:not([data-theme="light"]) .score .lbl{color:var(--fg)}}
 :root[data-theme="dark"] .score .val,:root[data-theme="dark"] .score .lbl{color:var(--fg)}
+.h2-sm{font-size:clamp(1.6rem,3vw,2.2rem)}
+.score .plat{display:inline-flex;align-items:center;gap:.5rem}
+.score .plat svg{width:18px;height:18px;color:var(--moss)}
+.score .val{font-size:2.3rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -475,23 +479,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   <section class="reviews" id="recenzii">
     <div class="wrap">
       <div class="eyebrow">Ce spun oaspeții</div>
-      <h2 class="h2">Note mari pe toate platformele.</h2>
+      <h2 class="h2 h2-sm">Note mari pe toate platformele.</h2>
       <p class="sub">Notele de mai jos sunt cele afișate public pe fiecare platformă. Le puteți verifica oricând.</p>
       <div class="scores">
         <a class="score" href="https://www.google.com/maps/search/?api=1&amp;query=Salt%20Cabins%20Ocnele%20Mari&amp;query_place_id=ChIJz0-t1OZBTUcRDiPin4T5CJM" target="_blank" rel="noopener" aria-label="Google Maps: nota 5,0 din 5, din 19 recenzii. Deschide recenziile.">
-          <span class="plat">Google Maps</span>
+          <span class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>Google Maps</span>
           <span class="val">5,0<small>/5</small></span><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg></span>
           <span class="cnt">19 recenzii</span>
           <span class="see">Vezi recenziile ↗</span>
         </a>
         <a class="score" href="https://www.booking.com/hotel/ro/salt-cabins.html#tab-reviews" target="_blank" rel="noopener" aria-label="Booking.com: nota 9,7 din 10, Excepțional, din 24 de recenzii. Deschide recenziile.">
-          <span class="plat">Booking.com</span>
+          <span class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>Booking.com</span>
           <span class="val">9,7<small>/10</small></span><span class="lbl">Excepțional</span>
           <span class="cnt">24 de recenzii</span>
           <span class="see">Vezi recenziile ↗</span>
         </a>
         <a class="score" href="https://www.airbnb.com/rooms/1690427726200641713#reviews" target="_blank" rel="noopener" aria-label="Airbnb: nota 5,0 din 5, din 2 recenzii, ambele de 5 stele. Deschide recenziile.">
-          <span class="plat">Airbnb</span>
+          <span class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Airbnb</span>
           <span class="val">5,0<small>/5</small></span><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg></span>
           <span class="cnt">2 recenzii, ambele de 5 stele</span>
           <span class="see">Vezi recenziile ↗</span>

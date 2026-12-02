@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://saltcabins.ro/sitemap.xml
 Disallow: /media/
+
+Sitemap: https://saltcabins.ro/sitemap.xml

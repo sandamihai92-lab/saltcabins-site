@@ -1,0 +1,162 @@
+// Salt Cabins – confirmarea sejurului
+// Primește formularul de pe saltcabins.ro, face un PDF cu regulile și datele confirmate,
+// și îl trimite doar pe emailul firmei. Nu păstrează nicio copie în Google.
+
+const EMAIL_GAZDA = 'contact@saltcabins.ro';
+const VERSIUNE_REGULI = '10 decembrie 2026';
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    // protecție împotriva trimiterilor automate (spam)
+    if (d.hp || !(Number(d.t) >= 8000)) return raspuns({ ok: false, eroare: 'respins' });
+    if (!verificaCod(d.token, d.raspuns)) return raspuns({ ok: false, eroare: 'cod' });
+    if (!limita()) return raspuns({ ok: false, eroare: 'prea multe trimiteri' });
+    const curat = s => String(s || '').replace(/[<>]/g, '').trim().slice(0, 200);
+    const date = {
+      nume: curat(d.nume), tel: curat(d.tel),
+      din: curat(d.din), pana: curat(d.pana), nr: curat(d.nr),
+      grup: (d.grup || []).map(curat).filter(String).slice(0, 9),
+      ip: curat(d.ip) || 'necunoscut', dispozitiv: curat(d.ua)
+    };
+    if (!date.nume || !date.tel || !date.din || !date.pana || !date.nr || d.c1 !== true || d.c2 !== true) {
+      return raspuns({ ok: false, eroare: 'date incomplete' });
+    }
+    const acum = new Date();
+    const ora = Utilities.formatDate(acum, 'Europe/Bucharest', 'dd.MM.yyyy, HH:mm:ss');
+    const cod = 'SC-' + Utilities.formatDate(acum, 'Europe/Bucharest', 'yyyyMMdd-HHmmss');
+
+    const pdf = Utilities.newBlob(html(date, ora, cod), 'text/html', 'confirmare.html')
+      .getAs('application/pdf')
+      .setName('Confirmare sejur ' + date.nume + ' ' + date.din + ' (' + cod + ').pdf');
+
+    MailApp.sendEmail({
+      to: EMAIL_GAZDA,
+      subject: 'Confirmare sejur: ' + date.nume + ' (' + date.din + ' – ' + date.pana + ')',
+      htmlBody: 'Confirmare nouă de la <b>' + date.nume + '</b>, ' + date.tel +
+        ', pentru ' + date.din + ' – ' + date.pana + ', ' + date.nr + ' persoane.<br>PDF-ul semnat este atașat.',
+      attachments: [pdf], name: 'Salt Cabins', replyTo: EMAIL_GAZDA
+    });
+    return raspuns({ ok: true, cod: cod });
+  } catch (err) {
+    return raspuns({ ok: false, eroare: String(err) });
+  }
+}
+
+// cel mult 5 confirmări pe oră și 20 pe zi; peste asta, scriptul nu mai trimite emailuri
+function limita() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const p = PropertiesService.getScriptProperties();
+    const acum = new Date();
+    const ziua = Utilities.formatDate(acum, 'Europe/Bucharest', 'yyyyMMdd');
+    const ora = Utilities.formatDate(acum, 'Europe/Bucharest', 'yyyyMMddHH');
+    const nz = p.getProperty('zi') === ziua ? Number(p.getProperty('nz')) : 0;
+    const no = p.getProperty('ora') === ora ? Number(p.getProperty('no')) : 0;
+    if (nz >= 20 || no >= 5) return false;
+    p.setProperties({ zi: ziua, nz: String(nz + 1), ora: ora, no: String(no + 1) });
+    return true;
+  } finally { lock.releaseLock(); }
+}
+
+// codul din imagine (verificare că e om), fără servicii externe
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.c !== '1') return raspuns({ ok: true });
+  let cod = '';
+  for (let i = 0; i < 5; i++) cod += '23456789'[Math.floor(Math.random() * 8)];
+  const exp = Date.now() + 10 * 60 * 1000;
+  return raspuns({ ok: true, svg: imagine(cod), token: exp + '.' + semnatura(cod + '.' + exp) });
+}
+
+function secret() {
+  const p = PropertiesService.getScriptProperties();
+  let s = p.getProperty('secret');
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('secret', s); }
+  return s;
+}
+
+function semnatura(text) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(text, secret()));
+}
+
+function verificaCod(token, raspunsCod) {
+  const parti = String(token || '').split('.');
+  if (parti.length !== 2) return false;
+  const exp = Number(parti[0]);
+  if (!(exp > Date.now())) return false;
+  const r = String(raspunsCod || '').replace(/\s/g, '');
+  if (semnatura(r + '.' + exp) !== parti[1]) return false;
+  const cache = CacheService.getScriptCache();
+  if (cache.get(parti[1])) return false;      // un cod se folosește o singură dată
+  cache.put(parti[1], '1', 900);
+  return true;
+}
+
+function imagine(cod) {
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="64" viewBox="0 0 200 64">' +
+    '<rect width="200" height="64" rx="10" fill="#eef2ec"/>';
+  for (let i = 0; i < 6; i++) {
+    s += '<path d="M' + rnd(0, 40) + ' ' + rnd(5, 59) + ' Q ' + rnd(60, 140) + ' ' + rnd(0, 64) + ' ' + rnd(160, 200) + ' ' + rnd(5, 59) +
+      '" stroke="#5b7348" stroke-opacity="0.45" stroke-width="' + rnd(1, 2.2).toFixed(1) + '" fill="none"/>';
+  }
+  for (let i = 0; i < cod.length; i++) {
+    const x = 22 + i * 35 + rnd(-4, 4), y = 44 + rnd(-6, 6), a = rnd(-25, 25).toFixed(0);
+    s += '<text x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '" transform="rotate(' + a + ' ' + x.toFixed(0) + ' ' + y.toFixed(0) +
+      ')" font-family="Georgia,serif" font-size="' + rnd(30, 38).toFixed(0) + '" font-weight="bold" fill="#1d3529">' + cod[i] + '</text>';
+  }
+  for (let i = 0; i < 40; i++) s += '<circle cx="' + rnd(0, 200).toFixed(0) + '" cy="' + rnd(0, 64).toFixed(0) + '" r="1.2" fill="#1d3529" fill-opacity="0.5"/>';
+  return s + '</svg>';
+}
+
+function raspuns(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function html(d, ora, cod) {
+  const r = (t, x) => '<li><b>' + t + '</b> ' + x + '</li>';
+  return '<html><head><meta charset="utf-8"><style>' +
+    'body{font-family:Georgia,serif;font-size:11pt;color:#1f2a24;line-height:1.45}' +
+    'h1{font-size:18pt;color:#1d3529;margin:0 0 4pt}h2{font-size:13pt;color:#1d3529;margin:16pt 0 6pt}' +
+    'li{margin-bottom:5pt}td{padding:4pt 8pt 4pt 0;vertical-align:top}.m{color:#5b665f}' +
+    '.box{border:1px solid #1d3529;padding:10pt;margin-top:14pt}</style></head><body>' +
+    '<p class="m">SALT CABINS · Strada Slătioarele 2, Ocnele Mari, jud. Vâlcea · 0758 285 015</p>' +
+    '<h1>Confirmarea sejurului și regulile locației</h1>' +
+    '<p class="m">Cod confirmare: ' + cod + ' · Regulament, versiunea din ' + VERSIUNE_REGULI + '</p>' +
+    '<h2>Date despre sejur</h2><table>' +
+    '<tr><td class="m">Persoana responsabilă</td><td>' + d.nume + '</td></tr>' +
+    '<tr><td class="m">Telefon</td><td>' + d.tel + '</td></tr>' +
+    '<tr><td class="m">Perioada</td><td>' + d.din + ' – ' + d.pana + '</td></tr>' +
+    '<tr><td class="m">Număr de persoane</td><td>' + d.nr + '</td></tr>' +
+    (d.grup.length ? '<tr><td class="m">Ceilalți din grup</td><td>' + d.grup.join(', ') + '</td></tr>' : '') +
+    '</table>' +
+    '<h2>Ca să vă simțiți bine și în siguranță</h2><ol>' +
+    r('Locația e doar a voastră.', 'Toată locația este pentru grupul vostru, de cel mult 10 persoane, cele de pe listă.') +
+    r('Fumatul.', 'Vă rugăm să fumați doar afară, în locurile pe care vi le arătăm, nu în căbănuțe sau în foișor. Asta include țigările electronice, dispozitivele cu tutun încălzit și narghileaua. Lemnul prinde ușor mirosul și este un material inflamabil. Mucurile le stingeți complet, în scrumieră.') +
+    r('Focul de tabără și grătarul.', 'Sunt ale voastre, oricând aveți chef! Focul îl faceți doar în vatra amenajată și în grătar, nu-l lăsați nesupravegheat, nu folosiți benzină sau alte lichide inflamabile și îl stingeți complet înainte de culcare. Pe vânt puternic, mai bine îl amânați.') +
+    r('Soba pe peleți din foișor.', 'De ea ne ocupăm noi: pornește și se oprește automat, iar noi o controlăm din telefon. Vă rugăm să nu atingeți soba, comenzile, ușa focarului sau rezervorul de peleți și să nu adăugați peleți. Când funcționează, soba este foarte fierbinte, așa că țineți departe de ea haine, hârtie, decorațiuni, sticle cu alcool și orice altceva se poate aprinde. Dacă observați ceva neobișnuit, sunați-ne imediat.') +
+    r('Artificii și petarde.', 'Știm că de Revelion sunt tentante, dar pe toată proprietatea nu folosim artificii, petarde, torțe sau lampioane zburătoare. O singură scânteie pe un acoperiș de lemn poate porni un incendiu. Focul de tabără e un loc minunat pentru miezul nopții.') +
+    r('Lumânări.', 'Pentru atmosferă aveți luminițele. În căbănuțe și în foișor vă rugăm să nu aprindeți lumânări, artificii de tort, bețișoare parfumate sau altă flacără deschisă.') +
+    r('Ciubărul.', 'Îl pregătim noi: aprindem și întreținem focul, ca voi doar să vă bucurați. Vă rugăm să nu puneți lemne pe foc. După un pahar în plus, mai bine o pauză de la ciubăr.') +
+    r('Muzica și liniștea.', 'Petreceți cum vă place, doar fără boxe mari sau sisteme de sonorizare puternice, din respect pentru ceilalți și pentru vecini.') +
+    r('Animalele de companie.', 'Spuneți-ne înainte de sosire și vedem împreună dacă se poate.') +
+    r('Grija pentru locație.', 'Tratați căbănuțele ca pe casa voastră. Dacă se strică ceva, vă rugăm să ne informați.') +
+    '</ol><h2>De ce ținem la aceste reguli</h2><ul>' +
+    r('Construcții din lemn.', 'Căbănuțele și foișorul sunt construcții din lemn, finisate cu lambriu, iar lemnul este un material inflamabil. Un muc de țigară, o lumânare sau o scânteie de la artificii poate porni un incendiu în câteva minute.') +
+    r('Soba pe peleți este foarte fierbinte.', 'Poate provoca arsuri la atingere și poate aprinde obiectele puse prea aproape.') +
+    r('Focul de tabără și grătarul', 'pot arunca scântei, mai ales pe vânt.') +
+    r('Ciubărul', 'are apa foarte caldă. Statul prea mult în ciubăr, mai ales după alcool, poate duce la amețeală sau leșin.') +
+    '</ul><h2>Dacă ceva nu e în regulă</h2><ul>' +
+    '<li>În cazul unei încălcări grave (artificii sau petarde, foc în afara locurilor amenajate, umblat la sobă sau la rezervorul de peleți, fumat în interior ori mai mult de 10 persoane în locație), putem cere încheierea sejurului.</li>' +
+    '<li>Pagubele produse în timpul sejurului le suportă grupul.</li>' +
+    '<li>Nu putem răspunde pentru accidentele cauzate de nerespectarea acestor reguli.</li></ul>' +
+    '<h2>Urgențe</h2><p>112 (pompieri, ambulanță, poliție) · Gazda: 0758 285 015 · Stingătoare: la cele două căi de acces în foișor · Trusa de prim ajutor: în foișor. ' +
+    'La orice început de incendiu: scoateți toată lumea afară, sunați la 112 și apoi pe noi.</p>' +
+    '<div class="box"><b>Confirmarea persoanei responsabile</b><br>' +
+    '✓ Am citit regulile de mai sus și am înțeles de ce sunt importante, mai ales riscul de incendiu într-o locație din lemn și pericolul sobei pe peleți.<br>' +
+    '✓ Le-am prezentat tuturor persoanelor din grup și ne vom ține de ele. Știu că, în cazul unei încălcări grave, gazda poate încheia sejurul, iar grupul răspunde pentru eventualele pagube.<br><br>' +
+    'Confirmat online de <b>' + d.nume + '</b> pe ' + ora + ' (ora României)<br>' +
+    'Adresa IP: ' + d.ip + '<br><span class="m">Dispozitiv: ' + d.dispozitiv + '</span></div>' +
+    '</body></html>';
+}

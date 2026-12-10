@@ -127,6 +127,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
     </div>
     <label class="check"><input type="checkbox" id="c1"> <span>Am citit regulile de mai sus și am înțeles de ce sunt importante, mai ales riscul de incendiu într-o locație din lemn și pericolul sobei pe peleți.</span></label>
     <label class="check"><input type="checkbox" id="c2"> <span>Le-am prezentat tuturor persoanelor din grup și ne vom ține de ele. Știu că, în cazul unei încălcări grave, gazda poate încheia sejurul, iar grupul răspunde pentru eventualele pagube.</span></label>
+    <label class="check"><input type="checkbox" id="c3"> <span>Nu sunt robot.</span></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Nu completați acest câmp</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
     <div class="err" id="err" role="alert"></div>
     <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span id="btxt">Trimite confirmarea</span></button>
     <p class="fine">Folosim aceste date doar pentru organizarea sejurului vostru. Ca dovadă a confirmării, înregistrăm data, ora și adresa IP de la care a fost trimisă.</p>
@@ -138,7 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
 (function(){
   var SCRIPT_URL=''; // adresa aplicației Google Apps Script
   var $=function(i){return document.getElementById(i)};
-  var nr=$('nr'),gw=$('gwrap'),gs=$('guests'),ip='';
+  var nr=$('nr'),gw=$('gwrap'),gs=$('guests'),ip='',start=Date.now();
   fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(j){ip=j.ip}).catch(function(){});
   nr.addEventListener('change',function(){
     var n=parseInt(nr.value||'0',10),old=[].map.call(gs.querySelectorAll('input'),function(x){return x.value});
@@ -153,15 +155,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
     if(!nume||!tel||!din||!pana||!n){err.textContent='Vă rugăm să completați numele, telefonul, datele și numărul de persoane.';return}
     if(pana<=din){err.textContent='Data plecării trebuie să fie după data sosirii.';return}
     if(!$('c1').checked||!$('c2').checked){err.textContent='Vă rugăm să bifați cele două confirmări.';return}
+    if(!$('c3').checked){err.textContent='Vă rugăm să bifați „Nu sunt robot”.';return}
     var g=[].map.call(gs.querySelectorAll('input'),function(x){return x.value.trim()}).filter(Boolean);
     var btn=document.querySelector('#f button');btn.disabled=true;$('btxt').textContent='Se trimite…';
     if(!SCRIPT_URL){
       var t='Confirmare sejur Salt Cabins\n\nNume: '+nume+'\nTelefon: '+tel+'\nPerioada: '+fd(din)+' – '+fd(pana)+'\nPersoane: '+n+(g.length?'\nCeilalți din grup: '+g.join(', '):'')+'\n\n✓ Am citit regulile și le-am prezentat grupului.';
       location.href='https://wa.me/40758285015?text='+encodeURIComponent(t);return;
     }
-    fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({nume:nume,tel:tel,din:fd(din),pana:fd(pana),nr:n,grup:g,c1:true,c2:true,ip:ip,ua:navigator.userAgent})})
+    fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({nume:nume,tel:tel,din:fd(din),pana:fd(pana),nr:n,grup:g,c1:true,c2:true,c3:true,hp:$('website').value,t:Date.now()-start,ip:ip,ua:navigator.userAgent})})
     .then(function(r){return r.json()}).then(function(j){
-      if(!j.ok)throw 0;
+      if(!j.ok)throw j;
       $('form').innerHTML='<h2>Mulțumim, '+nume.split(' ')[0]+'!</h2><p class="muted">Am primit confirmarea (cod '+j.cod+').'+' Ne vedem curând la Salt Cabins!</p>';
     }).catch(function(){
       btn.disabled=false;$('btxt').textContent='Trimite confirmarea';

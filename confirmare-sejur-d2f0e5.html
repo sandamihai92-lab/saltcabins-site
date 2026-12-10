@@ -111,8 +111,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
     <input type="text" id="nume" autocomplete="name" required>
     <label for="tel">Telefon</label>
     <input type="tel" id="tel" autocomplete="tel" inputmode="tel" required>
-    <label for="email">Email <span class="muted" style="font-weight:400">(opțional, ca să primiți și voi confirmarea în PDF)</span></label>
-    <input type="email" id="email" autocomplete="email" inputmode="email" style="width:100%;font:inherit;padding:.75rem .85rem;border:1px solid #b8c4b8;border-radius:12px">
     <div class="row">
       <div><label for="din">Sosire</label><input type="date" id="din" required></div>
       <div><label for="pana">Plecare</label><input type="date" id="pana" required></div>
@@ -151,10 +149,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
   function fd(v){if(!v)return'';var p=v.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
   $('f').addEventListener('submit',function(e){
     e.preventDefault();var err=$('err');err.textContent='';
-    var nume=$('nume').value.trim(),tel=$('tel').value.trim(),email=$('email').value.trim(),din=$('din').value,pana=$('pana').value,n=nr.value;
+    var nume=$('nume').value.trim(),tel=$('tel').value.trim(),din=$('din').value,pana=$('pana').value,n=nr.value;
     if(!nume||!tel||!din||!pana||!n){err.textContent='Vă rugăm să completați numele, telefonul, datele și numărul de persoane.';return}
     if(pana<=din){err.textContent='Data plecării trebuie să fie după data sosirii.';return}
-    if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Adresa de email nu pare corectă.';return}
     if(!$('c1').checked||!$('c2').checked){err.textContent='Vă rugăm să bifați cele două confirmări.';return}
     var g=[].map.call(gs.querySelectorAll('input'),function(x){return x.value.trim()}).filter(Boolean);
     var btn=document.querySelector('#f button');btn.disabled=true;$('btxt').textContent='Se trimite…';
@@ -162,10 +159,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
       var t='Confirmare sejur Salt Cabins\n\nNume: '+nume+'\nTelefon: '+tel+'\nPerioada: '+fd(din)+' – '+fd(pana)+'\nPersoane: '+n+(g.length?'\nCeilalți din grup: '+g.join(', '):'')+'\n\n✓ Am citit regulile și le-am prezentat grupului.';
       location.href='https://wa.me/40758285015?text='+encodeURIComponent(t);return;
     }
-    fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({nume:nume,tel:tel,email:email,din:fd(din),pana:fd(pana),nr:n,grup:g,c1:true,c2:true,ip:ip,ua:navigator.userAgent})})
+    fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({nume:nume,tel:tel,din:fd(din),pana:fd(pana),nr:n,grup:g,c1:true,c2:true,ip:ip,ua:navigator.userAgent})})
     .then(function(r){return r.json()}).then(function(j){
       if(!j.ok)throw 0;
-      $('form').innerHTML='<h2>Mulțumim, '+nume.split(' ')[0]+'!</h2><p class="muted">Am primit confirmarea (cod '+j.cod+').'+(email?' V-am trimis și vouă PDF-ul pe email.':'')+' Ne vedem curând la Salt Cabins!</p>';
+      $('form').innerHTML='<h2>Mulțumim, '+nume.split(' ')[0]+'!</h2><p class="muted">Am primit confirmarea (cod '+j.cod+').'+' Ne vedem curând la Salt Cabins!</p>';
     }).catch(function(){
       btn.disabled=false;$('btxt').textContent='Trimite confirmarea';
       err.textContent='Nu s-a putut trimite. Verificați internetul și încercați din nou sau sunați-ne la 0758 285 015.';

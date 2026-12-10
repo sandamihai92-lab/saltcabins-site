@@ -1,9 +1,8 @@
 // Salt Cabins – confirmarea sejurului
 // Primește formularul de pe saltcabins.ro, face un PDF cu regulile și datele confirmate,
-// îl salvează în Google Drive (folderul „Salt Cabins - Confirmări”) și îl trimite doar pe emailul firmei.
+// și îl trimite doar pe emailul firmei. Nu păstrează nicio copie în Google.
 
 const EMAIL_GAZDA = 'contact@saltcabins.ro';
-const FOLDER = 'Salt Cabins - Confirmări';
 const VERSIUNE_REGULI = '10 decembrie 2026';
 
 function doPost(e) {
@@ -29,9 +28,6 @@ function doPost(e) {
     const pdf = Utilities.newBlob(html(date, ora, cod), 'text/html', 'confirmare.html')
       .getAs('application/pdf')
       .setName('Confirmare sejur ' + date.nume + ' ' + date.din + ' (' + cod + ').pdf');
-
-    const it = DriveApp.getFoldersByName(FOLDER);
-    (it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER)).createFile(pdf);
 
     MailApp.sendEmail({
       to: EMAIL_GAZDA,

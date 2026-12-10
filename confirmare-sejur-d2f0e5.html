@@ -111,6 +111,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
     <input type="text" id="nume" autocomplete="name" required>
     <label for="tel">Telefon</label>
     <input type="tel" id="tel" autocomplete="tel" inputmode="tel" required>
+    <label for="email">Email <span class="muted" style="font-weight:400">(opțional, ca să primiți și voi confirmarea în PDF)</span></label>
+    <input type="email" id="email" autocomplete="email" inputmode="email" style="width:100%;font:inherit;padding:.75rem .85rem;border:1px solid #b8c4b8;border-radius:12px">
     <div class="row">
       <div><label for="din">Sosire</label><input type="date" id="din" required></div>
       <div><label for="pana">Plecare</label><input type="date" id="pana" required></div>
@@ -129,17 +131,17 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
     <label class="check"><input type="checkbox" id="c2"> <span>Le-am prezentat tuturor persoanelor din grup și ne vom ține de ele. Știu că, în cazul unei încălcări grave, gazda poate încheia sejurul, iar grupul răspunde pentru eventualele pagube.</span></label>
     <div class="err" id="err" role="alert"></div>
     <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span id="btxt">Trimite confirmarea</span></button>
-    <p class="fine">Folosim aceste date doar pentru organizarea sejurului vostru.</p>
+    <p class="fine">Folosim aceste date doar pentru organizarea sejurului vostru. Ca dovadă a confirmării, înregistrăm data, ora și adresa IP de la care a fost trimisă.</p>
   </form>
 </section>
 </main>
 <footer>Salt Cabins · Strada Slătioarele 2, Ocnele Mari · Vă mulțumim și vă dorim un sejur frumos!</footer>
 <script>
 (function(){
-  var EMAIL_KEY=''; // cheia Web3Forms; cât e goală, confirmarea pleacă pe WhatsApp
+  var SCRIPT_URL=''; // adresa aplicației Google Apps Script
   var $=function(i){return document.getElementById(i)};
-  var nr=$('nr'),gw=$('gwrap'),gs=$('guests');
-  if(EMAIL_KEY) $('btxt').textContent='Trimite confirmarea';
+  var nr=$('nr'),gw=$('gwrap'),gs=$('guests'),ip='';
+  fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(j){ip=j.ip}).catch(function(){});
   nr.addEventListener('change',function(){
     var n=parseInt(nr.value||'0',10),old=[].map.call(gs.querySelectorAll('input'),function(x){return x.value});
     gs.innerHTML='';
@@ -149,24 +151,25 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
   function fd(v){if(!v)return'';var p=v.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
   $('f').addEventListener('submit',function(e){
     e.preventDefault();var err=$('err');err.textContent='';
-    var nume=$('nume').value.trim(),tel=$('tel').value.trim(),din=$('din').value,pana=$('pana').value,n=nr.value;
+    var nume=$('nume').value.trim(),tel=$('tel').value.trim(),email=$('email').value.trim(),din=$('din').value,pana=$('pana').value,n=nr.value;
     if(!nume||!tel||!din||!pana||!n){err.textContent='Vă rugăm să completați numele, telefonul, datele și numărul de persoane.';return}
     if(pana<=din){err.textContent='Data plecării trebuie să fie după data sosirii.';return}
+    if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Adresa de email nu pare corectă.';return}
     if(!$('c1').checked||!$('c2').checked){err.textContent='Vă rugăm să bifați cele două confirmări.';return}
     var g=[].map.call(gs.querySelectorAll('input'),function(x){return x.value.trim()}).filter(Boolean);
-    var acum=new Date().toLocaleString('ro-RO');
-    var t='Confirmare sejur Salt Cabins\n\nNume: '+nume+'\nTelefon: '+tel+'\nPerioada: '+fd(din)+' – '+fd(pana)+'\nPersoane: '+n+
-      (g.length?'\nCeilalți din grup: '+g.join(', '):'')+
-      '\n\n✓ Am citit regulile și am înțeles de ce sunt importante.\n✓ Le-am prezentat grupului și ne vom ține de ele; știu că, la o încălcare gravă, gazda poate încheia sejurul, iar grupul răspunde pentru pagube.\n\nConfirmat de '+nume+' pe '+acum+'.';
-    if(EMAIL_KEY){
-      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({access_key:EMAIL_KEY,subject:'Confirmare sejur: '+nume+' ('+fd(din)+')',from_name:'Salt Cabins – confirmare sejur',message:t})})
-      .then(function(r){return r.json()}).then(function(j){
-        if(j.success){$('form').innerHTML='<h2>Mulțumim, '+nume.split(' ')[0]+'!</h2><p class="muted">Am primit confirmarea. Ne vedem curând la Salt Cabins!</p>'}
-        else throw 0}).catch(function(){location.href='https://wa.me/40758285015?text='+encodeURIComponent(t)});
-    } else {
-      location.href='https://wa.me/40758285015?text='+encodeURIComponent(t);
+    var btn=document.querySelector('#f button');btn.disabled=true;$('btxt').textContent='Se trimite…';
+    if(!SCRIPT_URL){
+      var t='Confirmare sejur Salt Cabins\n\nNume: '+nume+'\nTelefon: '+tel+'\nPerioada: '+fd(din)+' – '+fd(pana)+'\nPersoane: '+n+(g.length?'\nCeilalți din grup: '+g.join(', '):'')+'\n\n✓ Am citit regulile și le-am prezentat grupului.';
+      location.href='https://wa.me/40758285015?text='+encodeURIComponent(t);return;
     }
+    fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({nume:nume,tel:tel,email:email,din:fd(din),pana:fd(pana),nr:n,grup:g,c1:true,c2:true,ip:ip,ua:navigator.userAgent})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.ok)throw 0;
+      $('form').innerHTML='<h2>Mulțumim, '+nume.split(' ')[0]+'!</h2><p class="muted">Am primit confirmarea (cod '+j.cod+').'+(email?' V-am trimis și vouă PDF-ul pe email.':'')+' Ne vedem curând la Salt Cabins!</p>';
+    }).catch(function(){
+      btn.disabled=false;$('btxt').textContent='Trimite confirmarea';
+      err.textContent='Nu s-a putut trimite. Verificați internetul și încercați din nou sau sunați-ne la 0758 285 015.';
+    });
   });
 })();
 </script>

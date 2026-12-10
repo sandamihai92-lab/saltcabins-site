@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confirmarea sejurului | Salt Cabins</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:"Lora";src:url("fonts/lora.woff") format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dmsans.woff") format("woff");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{--mist:#eef2ec;--paper:#f8faf6;--forest:#1d3529;--moss:#5b7348;--leaf:#c88a36;--fg:#1f2a24;--muted:#5b665f;--line:#d6ded5;--wa:#1b8048;--err:#a3361f;
+--display:"Lora",Georgia,serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--label:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--fg);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+header{background:var(--forest);color:#eef3ec;padding:2.4rem 1.2rem 2.6rem;text-align:center}
+header .k{font:600 .72rem/1 var(--label);letter-spacing:.22em;text-transform:uppercase;color:#e8c48a}
+header h1{font:500 clamp(1.7rem,6vw,2.4rem)/1.2 var(--display);margin:.7rem 0 .6rem}
+header p{max-width:34rem;margin:0 auto;color:#b9c8bc}
+main{max-width:40rem;margin:0 auto;padding:1.4rem 1rem 4rem}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.2rem;margin-bottom:1rem}
+h2{font:500 1.35rem/1.3 var(--display);color:var(--forest);margin:0 0 .8rem}
+ol.rules{margin:0;padding-left:1.3rem}
+ol.rules li{margin:0 0 .75rem}
+ol.rules b,ul b{color:var(--forest)}
+ul{margin:.4rem 0 0;padding-left:1.2rem}
+ul li{margin:0 0 .5rem}
+.muted{color:var(--muted)}
+table.sos{width:100%;border-collapse:collapse}
+table.sos td{padding:.45rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.sos td:first-child{color:var(--muted);padding-right:.8rem;width:45%}
+table.sos a{color:var(--forest);font-weight:600}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem;font-size:.95rem}
+input[type=text],input[type=tel],input[type=date],select{width:100%;font:inherit;padding:.75rem .85rem;border:1px solid #b8c4b8;border-radius:12px;background:#fff;color:var(--fg)}
+input:focus,select:focus{outline:2px solid var(--moss);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.guests{display:grid;gap:.5rem;margin-top:.3rem}
+.guests input{padding:.6rem .8rem}
+.check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:.8rem 0}
+.check input{width:1.3rem;height:1.3rem;margin-top:.2rem;flex:none;accent-color:var(--forest)}
+.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;border:0;border-radius:999px;padding:1rem 1.2rem;font:700 1rem var(--body);color:#fff;background:var(--wa);cursor:pointer;margin-top:1.2rem;text-decoration:none}
+.btn svg{width:1.3rem;height:1.3rem}
+.err{color:var(--err);font-size:.92rem;margin-top:.6rem;min-height:1.2em}
+.fine{font-size:.85rem;color:var(--muted);margin-top:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">Salt Cabins · Ocnele Mari</div>
+  <h1>Bine ați venit la Salt Cabins</h1>
+  <p>Ne bucurăm că ați ales să petreceți câteva zile la noi! Mai jos găsiți câteva rânduri despre cum avem grijă împreună de locul acesta și un formular scurt, de completat de pe telefon.</p>
+</header>
+<main>
+
+<section>
+  <h2>Ca să vă simțiți bine și în siguranță</h2>
+  <p class="muted">Căbănuțele și foișorul sunt construite din lemn, iar ca să vă puteți bucura liniștiți de foc, de ciubăr și de serile lungi, vă rugăm să citiți regulile și să le prezentați întregului grup.</p>
+  <ol class="rules">
+    <li><b>Locația e doar a voastră.</b> Toată locația este pentru grupul vostru, de cel mult 10 persoane, cele de pe listă.</li>
+    <li><b>Fumatul.</b> Vă rugăm să fumați doar afară, în locurile pe care vi le arătăm, nu în căbănuțe sau în foișor. Asta include țigările electronice, dispozitivele cu tutun încălzit și narghileaua. Lemnul prinde ușor mirosul și este un material inflamabil. Mucurile le stingeți complet, în scrumieră.</li>
+    <li><b>Focul de tabără și grătarul.</b> Sunt ale voastre, oricând aveți chef! Focul îl faceți doar în vatra amenajată și în grătar, nu-l lăsați nesupravegheat, nu folosiți benzină sau alte lichide inflamabile și îl stingeți complet înainte de culcare. Pe vânt puternic, mai bine îl amânați.</li>
+    <li><b>Soba pe peleți din foișor.</b> De ea ne ocupăm noi: pornește și se oprește automat, iar noi o controlăm din telefon. Vă rugăm să nu atingeți soba, comenzile, ușa focarului sau rezervorul de peleți și să nu adăugați peleți. Când funcționează, soba este foarte fierbinte, așa că țineți departe de ea haine, hârtie, decorațiuni, sticle cu alcool și orice altceva se poate aprinde. Dacă observați ceva neobișnuit, sunați-ne imediat.</li>
+    <li><b>Artificii și petarde.</b> Știm că de Revelion sunt tentante, dar pe toată proprietatea nu folosim artificii, petarde, torțe sau lampioane zburătoare. O singură scânteie pe un acoperiș de lemn poate porni un incendiu. Focul de tabără e un loc minunat pentru miezul nopții.</li>
+    <li><b>Lumânări.</b> Pentru atmosferă aveți luminițele. În căbănuțe și în foișor vă rugăm să nu aprindeți lumânări, artificii de tort, bețișoare parfumate sau altă flacără deschisă.</li>
+    <li><b>Ciubărul.</b> Îl pregătim noi: aprindem și întreținem focul, ca voi doar să vă bucurați. Vă rugăm să nu puneți lemne pe foc. După un pahar în plus, mai bine o pauză de la ciubăr.</li>
+    <li><b>Muzica și liniștea.</b> Petreceți cum vă place, doar fără boxe mari sau sisteme de sonorizare puternice, din respect pentru ceilalți și pentru vecini.</li>
+    <li><b>Animalele de companie.</b> Spuneți-ne înainte de sosire și vedem împreună dacă se poate.</li>
+    <li><b>Grija pentru locație.</b> Tratați căbănuțele ca pe casa voastră. Dacă se strică ceva, vă rugăm să ne informați.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>De ce ținem la aceste reguli</h2>
+  <p class="muted">Nu vrem să vă speriem, ci doar să știți la ce să fiți atenți:</p>
+  <ul>
+    <li><b>Construcții din lemn.</b> Căbănuțele și foișorul sunt construcții din lemn, finisate cu lambriu, iar lemnul este un material inflamabil. Un muc de țigară, o lumânare sau o scânteie de la artificii poate porni un incendiu în câteva minute.</li>
+    <li><b>Soba pe peleți este foarte fierbinte.</b> Poate provoca arsuri la atingere și poate aprinde obiectele puse prea aproape.</li>
+    <li><b>Focul de tabără și grătarul</b> pot arunca scântei, mai ales pe vânt.</li>
+    <li><b>Ciubărul</b> are apa foarte caldă. Statul prea mult în ciubăr, mai ales după alcool, poate duce la amețeală sau leșin.</li>
+  </ul>
+  <h2 style="margin-top:1.3rem">Dacă ceva nu e în regulă</h2>
+  <p class="muted">Contăm pe voi și, de cele mai multe ori, totul merge perfect. Totuși, pentru siguranța tuturor:</p>
+  <ul>
+    <li>În cazul unei încălcări grave (artificii sau petarde, foc în afara locurilor amenajate, umblat la sobă sau la rezervorul de peleți, fumat în interior ori mai mult de 10 persoane în locație), putem cere încheierea sejurului.</li>
+    <li>Pagubele produse în timpul sejurului le suportă grupul.</li>
+    <li>Nu putem răspunde pentru accidentele cauzate de nerespectarea acestor reguli.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Dacă aveți nevoie de noi</h2>
+  <table class="sos">
+    <tr><td>Număr unic de urgență (pompieri, ambulanță, poliție)</td><td><a href="tel:112">112</a></td></tr>
+    <tr><td>Gazda</td><td><a href="tel:+40758285015">0758 285 015</a></td></tr>
+    <tr><td>Adresa de dat la 112</td><td>Strada Slătioarele 2, Ocnele Mari, jud. Vâlcea</td></tr>
+    <tr><td>Stingătoare</td><td>la cele două căi de acces în foișor</td></tr>
+    <tr><td>Trusa de prim ajutor</td><td>în foișor</td></tr>
+  </table>
+  <p class="muted" style="margin-bottom:0">La orice început de incendiu: scoateți toată lumea afară, sunați la 112 și apoi pe noi.</p>
+</section>
+
+<section id="form">
+  <h2>Confirmarea voastră</h2>
+  <p class="muted">Durează un minut. O completează persoana care a făcut rezervarea.</p>
+  <form id="f" novalidate>
+    <label for="nume">Nume și prenume</label>
+    <input type="text" id="nume" autocomplete="name" required>
+    <label for="tel">Telefon</label>
+    <input type="tel" id="tel" autocomplete="tel" inputmode="tel" required>
+    <div class="row">
+      <div><label for="din">Sosire</label><input type="date" id="din" required></div>
+      <div><label for="pana">Plecare</label><input type="date" id="pana" required></div>
+    </div>
+    <label for="nr">Câte persoane veniți</label>
+    <select id="nr" required>
+      <option value="">Alegeți</option>
+      <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+      <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+    </select>
+    <div id="gwrap" hidden>
+      <label>Ca să știm pe cine așteptăm: numele celorlalte persoane din grup</label>
+      <div class="guests" id="guests"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="c1"> <span>Am citit regulile de mai sus și am înțeles de ce sunt importante, mai ales riscul de incendiu într-o locație din lemn și pericolul sobei pe peleți.</span></label>
+    <label class="check"><input type="checkbox" id="c2"> <span>Le-am prezentat tuturor persoanelor din grup și ne vom ține de ele. Știu că, în cazul unei încălcări grave, gazda poate încheia sejurul, iar grupul răspunde pentru eventualele pagube.</span></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span id="btxt">Trimite confirmarea</span></button>
+    <p class="fine">Folosim aceste date doar pentru organizarea sejurului vostru.</p>
+  </form>
+</section>
+</main>
+<footer>Salt Cabins · Strada Slătioarele 2, Ocnele Mari · Vă mulțumim și vă dorim un sejur frumos!</footer>
+<script>
+(function(){
+  var EMAIL_KEY=''; // cheia Web3Forms; cât e goală, confirmarea pleacă pe WhatsApp
+  var $=function(i){return document.getElementById(i)};
+  var nr=$('nr'),gw=$('gwrap'),gs=$('guests');
+  if(EMAIL_KEY) $('btxt').textContent='Trimite confirmarea';
+  nr.addEventListener('change',function(){
+    var n=parseInt(nr.value||'0',10),old=[].map.call(gs.querySelectorAll('input'),function(x){return x.value});
+    gs.innerHTML='';
+    for(var i=2;i<=n;i++){var x=document.createElement('input');x.type='text';x.placeholder='Persoana '+i;x.value=old[i-2]||'';gs.appendChild(x)}
+    gw.hidden=n<2;
+  });
+  function fd(v){if(!v)return'';var p=v.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+  $('f').addEventListener('submit',function(e){
+    e.preventDefault();var err=$('err');err.textContent='';
+    var nume=$('nume').value.trim(),tel=$('tel').value.trim(),din=$('din').value,pana=$('pana').value,n=nr.value;
+    if(!nume||!tel||!din||!pana||!n){err.textContent='Vă rugăm să completați numele, telefonul, datele și numărul de persoane.';return}
+    if(pana<=din){err.textContent='Data plecării trebuie să fie după data sosirii.';return}
+    if(!$('c1').checked||!$('c2').checked){err.textContent='Vă rugăm să bifați cele două confirmări.';return}
+    var g=[].map.call(gs.querySelectorAll('input'),function(x){return x.value.trim()}).filter(Boolean);
+    var acum=new Date().toLocaleString('ro-RO');
+    var t='Confirmare sejur Salt Cabins\n\nNume: '+nume+'\nTelefon: '+tel+'\nPerioada: '+fd(din)+' – '+fd(pana)+'\nPersoane: '+n+
+      (g.length?'\nCeilalți din grup: '+g.join(', '):'')+
+      '\n\n✓ Am citit regulile și am înțeles de ce sunt importante.\n✓ Le-am prezentat grupului și ne vom ține de ele; știu că, la o încălcare gravă, gazda poate încheia sejurul, iar grupul răspunde pentru pagube.\n\nConfirmat de '+nume+' pe '+acum+'.';
+    if(EMAIL_KEY){
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:EMAIL_KEY,subject:'Confirmare sejur: '+nume+' ('+fd(din)+')',from_name:'Salt Cabins – confirmare sejur',message:t})})
+      .then(function(r){return r.json()}).then(function(j){
+        if(j.success){$('form').innerHTML='<h2>Mulțumim, '+nume.split(' ')[0]+'!</h2><p class="muted">Am primit confirmarea. Ne vedem curând la Salt Cabins!</p>'}
+        else throw 0}).catch(function(){location.href='https://wa.me/40758285015?text='+encodeURIComponent(t)});
+    } else {
+      location.href='https://wa.me/40758285015?text='+encodeURIComponent(t);
+    }
+  });
+})();
+</script>
+</body>
+</html>

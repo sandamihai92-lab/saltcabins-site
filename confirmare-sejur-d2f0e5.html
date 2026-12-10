@@ -138,7 +138,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 1rem 2rem
 <footer>Salt Cabins · Strada Slătioarele 2, Ocnele Mari · Vă mulțumim și vă dorim un sejur frumos!</footer>
 <script>
 (function(){
-  var SCRIPT_URL=''; // adresa aplicației Google Apps Script
+  var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzaUgTp1cDkujpdhuWPPKiFex1jo4KNhtEvV-FhvGw6l7wCTXV35_qH2fwuekz58PjB/exec';
   var $=function(i){return document.getElementById(i)};
   var nr=$('nr'),gw=$('gwrap'),gs=$('guests'),ip='',start=Date.now();
   fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(j){ip=j.ip}).catch(function(){});

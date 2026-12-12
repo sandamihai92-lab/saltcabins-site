@@ -1,7 +1,7 @@
 /* Salt Cabins: acord pentru cookie-uri de statistică (Google Analytics 4).
    Google Analytics se încarcă DOAR după ce vizitatorul apasă „Accept”. */
 (function () {
-  var GA_ID = ""; // ex.: "G-XXXXXXXXXX" (se completează după crearea proprietății GA4)
+  var GA_ID = "G-Q78741K2R4"; // ex.: "G-XXXXXXXXXX" (se completează după crearea proprietății GA4)
   var KEY = "sc_consent_v1";
   if (!GA_ID) return;
 
@@ -38,8 +38,10 @@
       "@media(min-width:900px){.scc{bottom:20px}}";
     document.head.appendChild(css);
     var d = document.createElement("div");
-    d.className = "scc"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Acord pentru cookie-uri");
-    d.innerHTML = '<p>Folosim Google Analytics ca să vedem câte persoane vizitează site-ul și ce pagini citesc. Pentru asta avem nevoie de acordul dumneavoastră. ' +
+    d.className = "scc"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookies");
+    var en = (document.documentElement.lang || '').indexOf('en') === 0;
+    d.innerHTML = en ? '<p>We use Google Analytics to see how many people visit the site and which pages they read. We need your consent for this. ' +
+      '<a href="/politica-cookies.html">Details</a></p><div class="b"><button type="button" class="n">Decline</button><button type="button" class="y">Accept</button></div>' : '<p>Folosim Google Analytics ca să vedem câte persoane vizitează site-ul și ce pagini citesc. Pentru asta avem nevoie de acordul dumneavoastră. ' +
       '<a href="/politica-cookies.html">Detalii</a></p><div class="b"><button type="button" class="n">Refuz</button><button type="button" class="y">Accept</button></div>';
     document.body.appendChild(d);
     d.querySelector(".y").onclick = function () { set("granted"); d.remove(); loadGA(); };

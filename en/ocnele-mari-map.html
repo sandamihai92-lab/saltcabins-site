@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ocnele Mari interactive map: all the sights | Salt Cabins</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Interactive map of Ocnele Mari, Romania: the salt mine, salt-water pools, Evantai ravine, Dacian Buridava, the salt lakes, old churches and ready-made routes.">
+<link rel="canonical" href="https://saltcabins.ro/en/ocnele-mari-map.html">
+<link rel="alternate" hreflang="ro" href="https://saltcabins.ro/harta-ocnele-mari.html">
+<link rel="alternate" hreflang="en" href="https://saltcabins.ro/en/ocnele-mari-map.html">
+<link rel="alternate" hreflang="x-default" href="https://saltcabins.ro/harta-ocnele-mari.html">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../fonts/lora.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+@font-face{font-family:"Lora";src:url("../fonts/lora.woff") format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("../fonts/dmsans.woff") format("woff");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/montserrat.woff") format("woff");font-weight:100 900;font-display:swap}
+:root{--salt:#eef2ec;--paper:#f8faf6;--ink:#1d3529;--fg:#1f2a24;--muted:#5b665f;--line:#d6ded5;--gold:#5b7348;--wood:#7a4e2d;--wa:#1b8048;
+--display:"Lora",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--label:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--salt);color:var(--fg);font-family:var(--body);font-size:1rem;line-height:1.55;display:flex;flex-direction:column}
+a{color:var(--wood)}
+button{font:inherit}
+header{background:var(--paper);border-bottom:1px solid var(--line);flex:none}
+header .in{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;max-width:1440px;margin:0 auto}
+.logo{font-family:var(--label);font-weight:700;letter-spacing:.3em;color:var(--ink);text-decoration:none;font-size:.9rem;white-space:nowrap}
+header nav{margin-left:auto;display:flex;gap:1.2rem}
+header nav a{font-family:var(--label);font-weight:600;font-size:.82rem;color:var(--ink);text-decoration:none}
+.lang{font-family:var(--label);font-weight:700;font-size:.76rem;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.38rem .7rem;line-height:1;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--label);font-weight:700;font-size:.82rem;text-decoration:none;border-radius:999px;padding:.6rem 1rem;background:var(--wa);color:#fff;white-space:nowrap;border:0;cursor:pointer}
+.app{flex:1;display:grid;grid-template-columns:420px 1fr;min-height:0;max-width:1440px;width:100%;margin:0 auto}
+aside{background:var(--paper);border-right:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
+.intro{padding:1.1rem 1.2rem .5rem}
+.kicker{font-family:var(--label);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:500;color:var(--ink);font-size:1.6rem;line-height:1.2;margin:.3rem 0 .5rem}
+.intro p{margin:0;color:var(--muted);font-size:.92rem}
+h2.sec{font-family:var(--label);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:1rem 1.2rem .5rem}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:0 1.2rem}
+.rcard{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.6rem .7rem;cursor:pointer;color:var(--ink)}
+.rcard b{display:block;font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.25}
+.rcard span{font-size:.75rem;color:var(--muted)}
+.rcard[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rinfo{margin:.6rem 1.2rem 0;padding:.8rem .9rem;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:.88rem}
+.rinfo ol{margin:.4rem 0 .6rem;padding-left:1.2rem}
+.rinfo .row{display:flex;gap:.5rem;flex-wrap:wrap}
+.tools{position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--line);padding:.7rem 1.2rem;margin-top:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font-family:var(--label);font-weight:600;font-size:.75rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.35rem .7rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts{display:flex;gap:.6rem;margin-top:.55rem;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted)}
+.opts select{font:inherit;font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:.25rem .4rem;background:#fff;color:var(--ink)}
+.list{list-style:none;margin:0;padding:.4rem .6rem 1rem}
+.item{display:grid;grid-template-columns:34px 1fr;gap:.7rem;padding:.75rem .6rem;border-radius:10px;cursor:pointer;border:1px solid transparent;position:relative}
+.item:hover,.item.on{background:#fff;border-color:var(--line)}
+.item.picked{box-shadow:inset 3px 0 0 var(--wa)}
+.num{width:30px;height:30px;border-radius:50%;color:#fff;font-family:var(--label);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.num svg{width:20px;height:20px}
+.item h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--ink);line-height:1.3}
+.item .meta{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.item .tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}
+.item .th{position:absolute;right:.6rem;top:.75rem;width:64px;height:64px;object-fit:cover;border-radius:8px}
+.item .th~div{padding-right:72px}
+.tag{font-family:var(--label);font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;border-radius:4px;color:#fff}
+.season{background:#fff3d6;color:#7a5200}
+.pending{margin:.4rem 1.2rem .8rem;padding:.9rem 1rem;border:1px dashed var(--line);border-radius:10px;font-size:.86rem;color:var(--muted);line-height:1.5}
+.pending strong{color:var(--ink)}
+.foot{margin:0 1.2rem 1.4rem;font-size:.74rem;color:var(--muted)}
+.mapwrap{position:relative;min-height:0}
+#map{height:100%;min-height:0}
+.mapbar{position:absolute;z-index:500;right:12px;top:12px;display:flex;flex-direction:column;gap:.4rem}
+.mapbar button{font-family:var(--label);font-weight:700;font-size:.76rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;cursor:pointer;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.leaflet-popup-content-wrapper{border-radius:12px;overflow:hidden}
+.leaflet-popup-content{margin:0;width:290px!important;font-family:var(--body);font-size:.9rem;line-height:1.5}
+.ph{display:block;width:100%;height:160px;object-fit:cover}
+.cred{font-size:.66rem;color:var(--muted);padding:.25rem .9rem 0;line-height:1.3}
+.cred a{color:var(--muted)}
+.pop{padding:.7rem .9rem .9rem}
+.pop h3{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:0 0 .25rem;color:var(--ink);line-height:1.25}
+.pop p{margin:.35rem 0}
+.pop .dist{font-family:var(--label);font-weight:600;font-size:.75rem;color:var(--gold)}
+.pop .acts{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.6rem}
+.pop .acts a,.pop .acts button{font-family:var(--label);font-weight:700;font-size:.72rem;text-decoration:none;border-radius:999px;padding:.42rem .75rem;border:1.5px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer}
+.pop .acts .go{background:var(--ink);color:#fff}
+.pop .acts .add.on{background:var(--wa);border-color:var(--wa);color:#fff}
+.sonda{display:flex;gap:.6rem;align-items:center;background:#f1f4f6;border-radius:8px;padding:.5rem .6rem;margin:.5rem 0;font-size:.78rem;color:var(--muted)}
+.sonda svg{flex:none;width:54px;height:66px}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:opacity .2s}
+.pin b{transform:rotate(45deg);color:#fff;font-family:var(--label);font-size:.74rem}
+.pin svg{transform:rotate(45deg);width:20px;height:20px}
+.pin.home{background:var(--ink);width:38px;height:38px}
+.pin.home b{font-size:1rem}
+.pin.dim{opacity:.28}
+.pin.picked{box-shadow:0 0 0 3px var(--wa),0 2px 6px rgba(0,0,0,.35)}
+.daybar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:900;background:var(--ink);color:#fff;border-radius:14px;padding:.6rem .7rem .6rem 1rem;display:none;align-items:center;gap:.7rem;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 24px)}
+.daybar.show{display:flex}
+.daybar b{font-family:var(--label);font-size:.82rem;white-space:nowrap}
+.daybar span{font-size:.78rem;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38vw}
+.daybar a,.daybar button{font-family:var(--label);font-weight:700;font-size:.76rem;border-radius:999px;padding:.45rem .8rem;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
+.daybar a{background:var(--wa);color:#fff}
+.daybar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.hint{font-size:.8rem;color:var(--muted);margin:.5rem 1.2rem 0}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.5rem .9rem;border-radius:999px;font-size:.82rem;z-index:1000;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:900px){
+ header nav{display:none}
+ .app{grid-template-columns:1fr;grid-template-rows:auto}
+ .mapwrap{order:-1;height:55vh;position:sticky;top:0;z-index:10}
+ aside{border-right:0;overflow:visible}
+ body{display:block}
+ .tools{position:static}
+ .routes{grid-template-columns:1fr 1fr}
+ .daybar span{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="/en/">SALT CABINS</a>
+<nav><a href="/en/">Home</a><a href="/en/#cabins">Cabins</a><a href="/en/#guides">Day trips</a></nav>
+<a class="lang" href="/harta-ocnele-mari.html" hreflang="ro" lang="ro" title="Versiunea în română">RO</a>
+<a class="btn" href="https://wa.me/40758285015?text=Hello!%20I%20would%20like%20to%20book%20a%20stay%20at%20Salt%20Cabins." target="_blank" rel="noopener">Book</a></div></header>
+
+<div class="app">
+<aside>
+ <div class="intro"><div class="kicker">Interactive map</div><h1>What to see in Ocnele Mari</h1><p>All the sights of the town on one map. Tap a place to see what is there, how far it is from the cabins and how to get there. Tick the places you like and we will plan your day.</p></div>
+ <h2 class="sec" id="rtitle"></h2>
+ <div class="routes" id="routes"></div>
+ <div id="rinfo"></div>
+ <div class="tools">
+  <div class="chips" id="chips" role="group"></div>
+  <div class="opts"><label><span id="lSeason"></span> <select id="season"></select></label><label><span id="lSort"></span> <select id="sort"></select></label></div>
+ </div>
+ <p class="hint" id="hint"></p>
+ <ul class="list" id="list"></ul>
+ <div class="pending"><strong>Coming soon:</strong> Lacul Doamnei (the Lady’s Lake), once we have its exact location.</div>
+ <p class="foot">Locations and distances: Google Maps, checked in December 2026. Distances are by road, by car, without traffic. Photos: Wikimedia Commons, credited to their authors.</p>
+</aside>
+<div class="mapwrap"><div id="map"></div>
+ <div class="mapbar"><button id="fit" type="button"></button><button id="me" type="button"></button></div>
+</div>
+</div>
+<div class="daybar" id="daybar"><b id="dayN"></b><span id="dayList"></span><a id="dayGo" target="_blank" rel="noopener"></a><button id="dayClear" type="button"></button></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+var C={"home": {"lat": 45.0833938, "lng": 24.2642944}, "pts": [{"id": "salina", "n": "Ocnele Mari salt mine", "d": "A visitable salt mine with the largest underground church in Romania. It is 13–15 °C inside, and you go down by minibus. There is a playground for children. In August the galleries host The Jazz Cave festival.", "u": "/en/ocnele-mari-salt-mine.html", "c": ["relax", "sare", "copii"], "lat": 45.0869619, "lng": 24.3075477, "km": 4.1, "mn": 6, "dist": "4.1 km by road, about 6 min from the cabins", "s": "winter", "img": ["Ocnele Mari 3031.JPG", "Stoschmidt", "CC BY-SA 4.0"], "icon": null}, {"id": "sectia-sonde", "n": "Salt extraction plant and brine well field", "d": "This is where salt is extracted and processed. Around the plant is a field of working wells: water is pumped into the deposit, dissolves the salt, and the brine is brought back up through the wells. Ocnele Mari has one of the largest salt reserves in Romania, estimated at about 9 billion tonnes. It is an industrial area and is not open to visitors: look at the wells from the road.", "u": "/en/ocnele-mari-town-guide.html", "c": ["sare"], "lat": 45.098654, "lng": 24.264796, "km": 3.2, "mn": 5, "dist": "3.2 km by road, about 5 min from the cabins", "s": null, "img": null, "icon": "sonda"}, {"id": "strand-alb-albastru", "n": "Alb-Albastru salt-water pool, Ocnița", "d": "A leisure complex with two salt-water pools, a sapropelic mud pool and a sand beach.", "u": "/en/salt-water-pools-ocnele-mari.html", "c": ["relax", "copii"], "lat": 45.0858721, "lng": 24.27803, "km": 1.4, "mn": 3, "dist": "1.4 km by road, about 3 min from the cabins", "s": "summer", "img": null, "icon": null}, {"id": "parc-ocnita", "n": "Ocnița park", "d": "A public park in Ocnița, right next to the Alb-Albastru pool. Open around the clock, and dogs are welcome.", "u": "/en/ocnele-mari-town-guide.html", "c": ["parc", "copii"], "lat": 45.0867645, "lng": 24.2763915, "km": 1.2, "mn": 2, "dist": "1.2 km by road, about 2 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "strand-fara-fund", "n": "The “bottomless” pool", "d": "Built on the site of a former salt mine more than 80 m deep. The water holds over 300 g of salt per litre, so you float very easily. There is also a fresh-water pool for children.", "u": "/en/salt-water-pools-ocnele-mari.html", "c": ["relax", "sare"], "lat": 45.0899849, "lng": 24.2947388, "km": 3.3, "mn": 5, "dist": "3.3 km by road, about 5 min from the cabins", "s": "summer", "img": null, "icon": null}, {"id": "parc-oras", "n": "Ocnele Mari town park", "d": "The town park on Strada Alexandru Ioan Cuza, a short walk from the bottomless pool and the adventure park. Open around the clock.", "u": "/en/ocnele-mari-town-guide.html", "c": ["parc", "copii"], "lat": 45.0883519, "lng": 24.2966207, "km": 3.1, "mn": 4, "dist": "3.1 km by road, about 4 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "parc-aventura", "n": "Buridava adventure park", "d": "Across from the bottomless pool: 12 climbing courses for children over 4 and adults. Wear sports clothes and closed shoes.", "u": "/en/salt-water-pools-ocnele-mari.html", "c": ["copii", "parc"], "lat": 45.0910264, "lng": 24.2952375, "km": 3.5, "mn": 5, "dist": "3.5 km by road, about 5 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "ecvestria", "n": "Ecvestria Ranch", "d": "A riding club and urban farm: horse rides, horses, exotic birds and other farm animals. There is also a restaurant.", "u": "https://ecvestriaranch.ro/", "c": ["copii", "nat"], "lat": 45.0876269, "lng": 24.3146807, "km": 5.3, "mn": 8, "dist": "5.3 km by road, about 8 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "lacul-ocnita", "n": "Ocnița lake", "d": "A lake in Ocnița, on Strada Lacurilor, about 500 m from the Alb-Albastru pool. It is not set up for visitors: look at it from the road and keep away from the banks.", "u": "/en/ocnele-mari-town-guide.html", "c": ["nat"], "lat": 45.087502, "lng": 24.271401, "km": 1.1, "mn": 2, "dist": "1.1 km by road, about 2 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "fosta-inchisoare", "n": "Salt lakes and the site of the former prison", "d": "Two salt-water lakes north of Ocnița, on a former brine well field. The Ocnele Mari prison stood in this area; under communism many political prisoners were held here. After a salt mine collapsed in autumn 1964 and formed a salt lake, the prison was closed and demolished. The area is not set up for visitors: keep away from the banks.", "u": "/en/ocnele-mari-town-guide.html", "c": ["ist", "sare", "nat"], "lat": 45.090664, "lng": 24.2708, "km": 1.4, "mn": 3, "dist": "1.4 km by road, about 3 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "monument", "n": "Political prisoners’ memorial, Ocnița", "d": "Put up in 2009, a few hundred metres from the site of the former prison, in memory of the victims of communist detention. The plaques at its base list the names of more than 260 people held here for political reasons. A commemoration is held here every July.", "u": "/en/ocnele-mari-town-guide.html", "c": ["ist"], "lat": 45.089972, "lng": 24.273808, "km": 1.7, "mn": 3, "dist": "1.7 km by road, about 3 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "lacul-2009", "n": "The lake formed after the 2009 collapse", "d": "A salt lake created by the largest collapses in Ocnele Mari. In August 2009 the roof of a cavern in brine well field I caved in: a crater about 200 m deep formed and brine flooded land and houses. More than 120 families were moved away from the area affected by salt mining. The lake is not set up for visitors: look from a distance and keep away from the banks.", "u": "/en/ocnele-mari-town-guide.html", "c": ["nat", "sare", "ist"], "lat": 45.0890356, "lng": 24.2871399, "km": 3.2, "mn": 5, "dist": "3.2 km by road, about 5 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "evantai", "n": "Evantai ravine (Râpa Corbilor)", "d": "A white tuff formation about 80 m high, in the Ocnele Mari Nature Reserve. There is a marked trail and an information board. Do not climb its walls.", "u": "/en/ocnele-mari-town-guide.html", "c": ["nat"], "lat": 45.0758929, "lng": 24.2860387, "km": 3.0, "mn": 5, "dist": "3.0 km by road, about 5 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "buridava", "n": "Dacian Buridava", "d": "Buridava, the main centre of the Dacian Buri tribe, stood on Cosota hill in Ocnița. The vessel of King Thiamarkos and a bronze mask were found here. The site is protected. In early August the town hosts the Buridava Festival.", "u": "/en/ocnele-mari-town-guide.html", "c": ["ist"], "lat": 45.0793998, "lng": 24.2876387, "km": 2.8, "mn": 5, "dist": "2.8 km by road, about 5 min from the cabins", "s": null, "img": ["Dacian Fortress Buridava 06.JPG", "Saturnian", "CC BY-SA 3.0"], "icon": null}, {"id": "necropola", "n": "Buridava necropolis", "d": "Ten cremation graves were found here in 2016: the first Dacian necropolis of the classical period ever identified.", "u": "/en/ocnele-mari-town-guide.html", "c": ["ist"], "lat": 45.0806043, "lng": 24.2834299, "km": 2.6, "mn": 4, "dist": "2.6 km by road, about 4 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "fantana-buridava", "n": "Buridava well", "d": "An old well in Cosota, at the foot of the hill where the Dacian fortress of Buridava stood. Locals say it hides underground passages dug by the Dacians. Archaeologists have not confirmed this, so we tell it as a local tradition.", "u": "/en/ocnele-mari-town-guide.html", "c": ["ist"], "lat": 45.0811761, "lng": 24.2848552, "km": 2.7, "mn": 5, "dist": "2.7 km by road, about 5 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "fagul-miului", "n": "Miu’s beech (Fagul Miului)", "d": "An old beech tree with a large hollow, next to a spring. Legend says the outlaw Miu hid here. Leave the car on Strada Fagul Miului, by number 11 (the point on the map), then walk a few dozen metres down to the tree. Wear suitable shoes, especially after rain.", "u": "/en/ocnele-mari-town-guide.html", "c": ["nat", "ist"], "lat": 45.0926901, "lng": 24.2785168, "km": 2.1, "mn": 3, "dist": "2.1 km by road, about 3 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "adormirea", "n": "Church of the Dormition", "d": "One of the oldest churches in town, founded in the 16th century by Prince Radu de la Afumați. Badly damaged by the 1940 earthquake, it has been restored since 2016, and the project won an award at the Bucharest Architecture Annual in 2020. Historic monument.", "u": "/en/ocnele-mari-town-guide.html", "c": ["bis", "ist"], "lat": 45.086684, "lng": 24.294706, "km": 3.2, "mn": 4, "dist": "3.2 km by road, about 4 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "sf-gheorghe", "n": "St George’s Princely Church", "d": "Built in 1676–1677 and rebuilt under Constantin Brâncoveanu, with paintings from 1717–1718. Historic monument.", "u": "/en/ocnele-mari-town-guide.html", "c": ["bis", "ist"], "lat": 45.0858964, "lng": 24.3027399, "km": 3.7, "mn": 5, "dist": "3.7 km by road, about 5 min from the cabins", "s": null, "img": ["Biserica Sfântul Gheorghe Domnesc din Ocnele Mari.jpg", "Țetcu Mircea Rareș", "CC BY-SA 4.0"], "icon": null}, {"id": "traistari", "n": "Trăistari Church", "d": "An old church in Ocnele Mari, dedicated to the Presentation of the Virgin.", "u": "/en/ocnele-mari-town-guide.html", "c": ["bis"], "lat": 45.0784606, "lng": 24.3120679, "km": 5.0, "mn": 6, "dist": "5.0 km by road, about 6 min from the cabins", "s": null, "img": ["RO VL Biserica Traistari Ocnele Mari (1).jpg", "Țetcu Mircea Rareș", "CC BY-SA 4.0"], "icon": null}, {"id": "buda", "n": "Holy Trinity Church, Buda", "d": "A small church from 1731, with a trefoil plan, in the potters’ village of Buda.", "u": "/en/ocnele-mari-town-guide.html", "c": ["bis", "ist"], "lat": 45.1017227, "lng": 24.3059978, "km": 16.9, "mn": 23, "dist": "16.9 km by road, about 23 min from the cabins", "s": null, "img": null, "icon": null}, {"id": "slatioarele", "n": "St Nicholas Church, Slătioarele", "d": "The church of the former Slătioarele hermitage, from the second half of the 16th century, with portraits of its founders. Historic monument.", "u": "/en/ocnele-mari-town-guide.html", "c": ["bis", "ist"], "lat": 45.072106, "lng": 24.249954, "km": 2.4, "mn": 4, "dist": "2.4 km by road, about 4 min from the cabins", "s": null, "img": ["Biserica „Sf. Nicolae” din Slătioarele.JPG", "Nicu Farcaș", "CC BY-SA 4.0"], "icon": null}], "routes": {"zi": {"stops": ["salina", "sf-gheorghe", "adormirea", "parc-oras", "evantai"], "n": "A day in Ocnele Mari", "d": "The salt mine in the morning, the old churches, a break in the park and the Evantai ravine in the afternoon."}, "copii": {"stops": ["parc-aventura", "parc-oras", "ecvestria", "salina"], "n": "With children", "d": "The adventure park, the town park, the horses at Ecvestria and the playground in the salt mine."}, "istorie": {"stops": ["buridava", "necropola", "fantana-buridava", "monument", "fosta-inchisoare", "sf-gheorghe"], "n": "History and memory", "d": "Dacian Buridava, the necropolis and the well, then the political prisoners’ memorial and the site of the former prison."}, "sare": {"stops": ["salina", "strand-fara-fund", "lacul-2009", "fosta-inchisoare", "sectia-sonde"], "n": "The story of salt", "d": "The salt mine, the pool on a former mine, the lakes left by collapses and the wells that still bring salt up today."}}, "cats": {"relax": "Relax", "parc": "Parks", "sare": "Story of salt", "ist": "History", "bis": "Churches", "nat": "Nature", "copii": "With kids"}, "col": {"relax": "#2a7fa8", "parc": "#2f9e8f", "sare": "#5d6b7a", "ist": "#a3542a", "bis": "#7b4fa0", "nat": "#3f8a3a", "copii": "#d08a12"}, "s": {"all": "All", "routes": "Ready-made routes", "routeOff": "Close route", "openRoute": "Open the route in Google Maps", "stops": "stops", "dist": "{km} km by road, about {mn} min from the cabins", "go": "Directions from the cabins", "more": "Read more", "sv": "Street View", "share": "Share", "copied": "Link copied", "add": "＋ Add to my day", "added": "✓ In my day", "myday": "My day", "clear": "Clear", "dayGo": "Open route", "dayHint": "Tick places with “＋ Add to my day”. We order them for you, nearest first.", "sortD": "By distance", "sortC": "By category", "sort": "Sort", "summer": "Summer only", "winter": "Open in winter too", "season": "Season", "seasonAll": "All year", "seasonW": "Winter", "seasonS": "Summer", "fit": "Show all", "me": "Where am I?", "here": "You are here", "photo": "Photo", "homeTitle": "Salt Cabins", "homeDesc": "Five wooden cabins with a shared gazebo and a wood-fired hot tub. Strada Slătioarele 2, Ocnele Mari.", "homeBtn": "See the cabins", "homeUrl": "/en/#cabins", "sondaNote": "A simplified view of a brine wellhead: a pipe going down into the salt deposit, with valves at the surface."}, "lang": "en"};
+var S=C.s, H=C.home, P=C.pts;
+var SONDA='<svg viewBox="0 0 54 66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 62h46"/><path d="M12 62v-6h30v6"/><path d="M27 56V8"/><path d="M21 8h12"/><circle cx="27" cy="22" r="6.5"/><path d="M27 15.5v13M20.5 22h13"/><circle cx="27" cy="42" r="6.5"/><path d="M27 35.5v13M20.5 42h13"/><path d="M27 31h14v-6h7"/><path d="M48 21v10"/></svg>';
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function km(a,b,c,d){var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function photo(p,w){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.img[0])+'?width='+w}
+var LIC={"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/"};
+function ll(p){return p.lat+','+p.lng}
+function dirUrl(list){var u='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+ll(H)+'&destination='+ll(list[list.length-1]);if(list.length>1)u+='&waypoints='+encodeURIComponent(list.slice(0,-1).map(ll).join('|'));return u}
+function svUrl(p){return 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+ll(p)}
+var byId={};P.forEach(function(p,i){p.i=i;byId[p.id]=p});
+
+// map
+var map=L.map('map').setView([45.088,24.285],13);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+function icon(p,label,cls){var col=C.col[p.c[0]];var inner=p.icon==='sonda'&&!label?SONDA.replace('<svg','<svg style="color:#fff"'):'<b>'+(label||p.i+1)+'</b>';
+ return L.divIcon({className:'',html:'<div class="pin '+(cls||'')+'" style="background:'+col+'">'+inner+'</div>',iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-30]})}
+L.marker([H.lat,H.lng],{icon:L.divIcon({className:'',html:'<div class="pin home"><b>⌂</b></div>',iconSize:[38,38],iconAnchor:[19,38],popupAnchor:[0,-34]}),zIndexOffset:1000}).addTo(map)
+ .bindPopup('<div class="pop"><h3>'+esc(S.homeTitle)+'</h3><p>'+esc(S.homeDesc)+'</p><div class="acts"><a class="go" href="'+S.homeUrl+'">'+esc(S.homeBtn)+'</a></div></div>');
+
+var day=[]; try{day=JSON.parse(localStorage.getItem('om-day')||'[]').filter(function(x){return byId[x]})}catch(e){day=[]}
+function saveDay(){try{localStorage.setItem('om-day',JSON.stringify(day))}catch(e){}}
+function popHtml(p){var h='';
+ if(p.img)h+='<img class="ph" src="'+photo(p,600)+'" alt="'+esc(p.n)+'" loading="lazy"><div class="cred">'+S.photo+': <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(p.img[0].replace(/ /g,'_'))+'" target="_blank" rel="noopener">'+esc(p.img[1])+'</a>, <a href="'+LIC[p.img[2]]+'" target="_blank" rel="noopener">'+p.img[2]+'</a>, Wikimedia Commons</div>';
+ h+='<div class="pop"><h3>'+esc(p.n)+'</h3><div class="dist">'+esc(p.dist)+'</div><p>'+esc(p.d)+'</p>';
+ if(p.icon==='sonda')h+='<div class="sonda">'+SONDA.replace('<svg','<svg style="color:#5d6b7a"')+'<span>'+esc(S.sondaNote)+'</span></div>';
+ if(p.s)h+='<p><span class="tag season">'+(p.s==='summer'?S.summer:S.winter)+'</span></p>';
+ var on=day.indexOf(p.id)>=0;
+ h+='<div class="acts"><a class="go" href="'+dirUrl([p])+'" target="_blank" rel="noopener">'+S.go+'</a><button type="button" class="add'+(on?' on':'')+'" data-add="'+p.id+'">'+(on?S.added:S.add)+'</button>'+
+  '<a href="'+svUrl(p)+'" target="_blank" rel="noopener">'+S.sv+'</a><button type="button" data-share="'+p.id+'">'+S.share+'</button><a href="'+p.u+'"'+(/^https?:/.test(p.u)?' target="_blank" rel="noopener"':'')+'>'+S.more+'</a></div></div>';
+ return h}
+P.forEach(function(p){p.m=L.marker([p.lat,p.lng],{icon:icon(p)}).addTo(map).bindPopup(function(){return popHtml(p)},{maxWidth:290,minWidth:290,autoPanPadding:[20,20]});
+ p.m.on('click',function(){sel(p,false)});p.m.on('popupopen',function(){history.replaceState(null,'','#'+p.id)})});
+map.on('popupclose',function(){if(location.hash&&location.hash.indexOf('#traseu-')!==0)history.replaceState(null,'',location.pathname)});
+
+// list
+var list=el('list');
+function tagHtml(p){return p.c.map(function(c){return '<span class="tag" style="background:'+C.col[c]+'">'+esc(C.cats[c])+'</span>'}).join('')+(p.s?'<span class="tag season">'+(p.s==='summer'?S.summer:S.winter)+'</span>':'')}
+P.forEach(function(p){var li=document.createElement('li');li.className='item';li.tabIndex=0;li.id='li-'+p.id;
+ li.innerHTML=(p.img?'<img class="th" src="'+photo(p,160)+'" alt="" loading="lazy">':'')+'<span class="num" style="background:'+C.col[p.c[0]]+'">'+(p.icon==='sonda'?SONDA.replace('<svg','<svg style="color:#fff"'):(p.i+1))+'</span><div><h3>'+esc(p.n)+'</h3><div class="meta">'+esc(p.dist)+'</div><div class="tags">'+tagHtml(p)+'</div></div>';
+ li.onclick=function(){sel(p,true)};li.onkeydown=function(e){if(e.key==='Enter')sel(p,true)};p.li=li});
+function sel(p,fly){P.forEach(function(q){q.li.classList.remove('on')});p.li.classList.add('on');
+ if(fly){map.flyTo([p.lat,p.lng],15,{duration:.6});setTimeout(function(){p.m.openPopup()},650);if(innerWidth<=900)el('map').scrollIntoView({behavior:'smooth'})}
+ else p.li.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+// filters
+var cat=null, season='all', sortBy='dist', route=null;
+var chips=el('chips');
+function chip(key,label,color){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('aria-pressed',key===cat?'true':'false');
+ b.innerHTML=(color?'<i style="background:'+color+'"></i>':'')+esc(label);b.onclick=function(){cat=key;[].forEach.call(chips.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');apply(true)};chips.appendChild(b)}
+chip(null,S.all);Object.keys(C.cats).forEach(function(k){chip(k,C.cats[k],C.col[k])});
+el('lSeason').textContent=S.season;el('lSort').textContent=S.sort;
+el('season').innerHTML='<option value="all">'+S.seasonAll+'</option><option value="winter">'+S.seasonW+'</option><option value="summer">'+S.seasonS+'</option>';
+el('sort').innerHTML='<option value="dist">'+S.sortD+'</option><option value="cat">'+S.sortC+'</option>';
+el('season').onchange=function(){season=this.value;apply(true)};el('sort').onchange=function(){sortBy=this.value;apply(false)};
+function visible(p){if(cat&&p.c.indexOf(cat)<0)return false;if(season==='winter'&&p.s==='summer')return false;return true}
+function apply(fit){var order=P.slice().sort(sortBy==='dist'?function(a,b){return a.km-b.km}:function(a,b){return Object.keys(C.cats).indexOf(a.c[0])-Object.keys(C.cats).indexOf(b.c[0])||a.km-b.km});
+ list.innerHTML='';var pts=[[H.lat,H.lng]];
+ order.forEach(function(p){var ok=visible(p);if(ok){list.appendChild(p.li);pts.push([p.lat,p.lng])}
+  if(ok&&!map.hasLayer(p.m))p.m.addTo(map);if(!ok&&map.hasLayer(p.m))map.removeLayer(p.m)});
+ restyle();if(fit&&!route)map.fitBounds(pts,{padding:[40,40],maxZoom:15})}
+
+// routes
+var line=null;
+el('rtitle').textContent=S.routes;
+var rbox=el('routes');
+Object.keys(C.routes).forEach(function(k){var r=C.routes[k];var b=document.createElement('button');b.className='rcard';b.type='button';b.setAttribute('aria-pressed','false');b.dataset.r=k;
+ b.innerHTML='<b>'+esc(r.n)+'</b><span>'+r.stops.length+' '+S.stops+'</span>';b.onclick=function(){showRoute(route===k?null:k)};rbox.appendChild(b)});
+function showRoute(k){route=k;[].forEach.call(rbox.children,function(b){b.setAttribute('aria-pressed',b.dataset.r===k?'true':'false')});
+ if(line){map.removeLayer(line);line=null}var info=el('rinfo');info.innerHTML='';
+ if(!k){restyle();history.replaceState(null,'',location.pathname);return}
+ var r=C.routes[k],stops=r.stops.map(function(id){return byId[id]});
+ stops.forEach(function(p){if(!map.hasLayer(p.m))p.m.addTo(map)});
+ line=L.polyline([[H.lat,H.lng]].concat(stops.map(function(p){return [p.lat,p.lng]})),{color:'#1d3529',weight:3,dashArray:'6 8',opacity:.85}).addTo(map);
+ map.fitBounds(line.getBounds(),{padding:[50,50],maxZoom:15});
+ info.innerHTML='<div class="rinfo"><strong>'+esc(r.n)+'</strong><br>'+esc(r.d)+'<ol>'+stops.map(function(p){return '<li><a href="#'+p.id+'" data-go="'+p.id+'">'+esc(p.n)+'</a></li>'}).join('')+'</ol><div class="row"><a class="btn" href="'+dirUrl(stops)+'" target="_blank" rel="noopener">'+S.openRoute+'</a><button class="chip" type="button" id="rclose">'+S.routeOff+'</button></div></div>';
+ el('rclose').onclick=function(){showRoute(null)};
+ history.replaceState(null,'','#traseu-'+k);restyle()}
+el('rinfo').addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a){e.preventDefault();sel(byId[a.dataset.go],true)}});
+
+function restyle(){var rs=route?C.routes[route].stops:null;
+ P.forEach(function(p){var ri=rs?rs.indexOf(p.id):-1;var cls=(rs&&ri<0?'dim':'')+(day.indexOf(p.id)>=0?' picked':'');
+  p.m.setIcon(icon(p,ri>=0?String(ri+1):null,cls));p.m.setZIndexOffset(ri>=0?500:0);p.li.classList.toggle('picked',day.indexOf(p.id)>=0)})}
+
+// my day
+function orderDay(){var left=day.map(function(id){return byId[id]}),cur=H,out=[];
+ while(left.length){left.sort(function(a,b){return km(cur.lat,cur.lng,a.lat,a.lng)-km(cur.lat,cur.lng,b.lat,b.lng)});cur=left.shift();out.push(cur)}return out}
+function updDay(){var bar=el('daybar');if(!day.length){bar.classList.remove('show');restyle();return}
+ var o=orderDay();bar.classList.add('show');el('dayN').textContent=S.myday+' ('+day.length+')';el('dayList').textContent=o.map(function(p){return p.n}).join(' → ');
+ el('dayGo').textContent=S.dayGo;el('dayGo').href=dirUrl(o);el('dayClear').textContent=S.clear;restyle()}
+el('dayClear').onclick=function(){day=[];saveDay();updDay();map.closePopup()};
+el('hint').textContent=S.dayHint;
+
+// popup buttons
+var toastT;function toast(t){var x=el('toast');x.textContent=t;x.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){x.classList.remove('show')},1800)}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-add]');
+ if(a){var id=a.dataset.add,k=day.indexOf(id);if(k>=0)day.splice(k,1);else day.push(id);saveDay();updDay();var on=day.indexOf(id)>=0;a.classList.toggle('on',on);a.textContent=on?S.added:S.add;return}
+ var s=e.target.closest('[data-share]');if(s){var p=byId[s.dataset.share];var url=location.origin+location.pathname+'#'+p.id;
+  if(navigator.share){navigator.share({title:p.n,text:p.n,url:url}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast(S.copied)},function(){prompt('',url)})}
+  else{prompt('',url)}}});
+
+el('fit').textContent=S.fit;el('me').textContent=S.me;
+el('fit').onclick=function(){showRoute(null);apply(true)};
+el('me').onclick=function(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(pos){var p=[pos.coords.latitude,pos.coords.longitude];L.circleMarker(p,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(map).bindPopup(S.here).openPopup();map.setView(p,14)})};
+
+apply(true);updDay();
+(function(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+ if(h.indexOf('traseu-')===0&&C.routes[h.slice(7)]){showRoute(h.slice(7));return}
+ if(byId[h])setTimeout(function(){sel(byId[h],true)},300)})();
+</script>
+<script src="/js/consent.js" defer></script>
+</body>
+</html>

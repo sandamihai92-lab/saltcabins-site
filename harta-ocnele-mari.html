@@ -36,7 +36,7 @@ h1{font-family:var(--display);font-weight:500;color:var(--ink);font-size:1.6rem;
 .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .list{list-style:none;margin:0;padding:.4rem .6rem 1rem}
-.item{display:grid;grid-template-columns:34px 1fr;gap:.7rem;padding:.75rem .6rem;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.item{display:grid;grid-template-columns:34px 1fr;position:relative;gap:.7rem;padding:.75rem .6rem;border-radius:10px;cursor:pointer;border:1px solid transparent}
 .item:hover,.item.on{background:#fff;border-color:var(--line)}
 .num{width:30px;height:30px;border-radius:50%;color:#fff;font-family:var(--label);font-weight:700;font-size:.8rem;display:grid;place-items:center}
 .item h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--ink);line-height:1.3}
@@ -44,8 +44,14 @@ h1{font-family:var(--display);font-weight:500;color:var(--ink);font-size:1.6rem;
 .item .tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}
 .tag{font-family:var(--label);font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;border-radius:4px;color:#fff}
 .season{background:#fff3d6;color:#7a5200}
-.pending{margin:.4rem 1.2rem 1.4rem;padding:.9rem 1rem;border:1px dashed var(--line);border-radius:10px;font-size:.86rem;color:var(--muted)}
+.pending{line-height:1.5;margin:.4rem 1.2rem 1.4rem;padding:.9rem 1rem;border:1px dashed var(--line);border-radius:10px;font-size:.86rem;color:var(--muted)}
 .pending strong{color:var(--ink)}
+.item .th{position:absolute;right:.6rem;top:.75rem;width:64px;height:64px;object-fit:cover;border-radius:8px}
+.item .th~div{padding-right:72px}
+.ph{display:block;width:100%;height:160px;object-fit:cover;border-radius:10px 10px 0 0;margin:-14px -16px 0;width:calc(100% + 32px);max-width:none}
+.cred{font-size:.68rem;color:var(--muted);margin:.25rem 0 .4rem;line-height:1.3}
+.cred a{color:var(--muted)}
+.leaflet-popup-content{width:280px!important}
 #map{min-height:0;height:100%}
 .leaflet-popup-content-wrapper{border-radius:12px}
 .leaflet-popup-content{margin:14px 16px;font-family:var(--body);font-size:.9rem;line-height:1.5;min-width:230px}
@@ -85,7 +91,7 @@ h1{font-family:var(--display);font-weight:500;color:var(--ink);font-size:1.6rem;
  </div>
  <div class="chips" id="chips" role="group" aria-label="Filtre"></div>
  <ul class="list" id="list"></ul>
- <div class="pending"><strong>Urmează pe hartă:</strong> Biserica Adormirea Maicii Domnului, monumentul deținuților politici de la Ocnița, Fagul Miului, Lacul Doamnei și Fântâna Buridava. Le adăugăm după ce le stabilim locul exact. Până atunci, le găsiți în <a href="locuri-si-legende-ocnele-mari.html">Locuri și legende din Ocnele Mari</a> și <a href="bisericile-din-ocnele-mari.html">Bisericile vechi din Ocnele Mari</a>.</div>
+ <div class="pending"><strong>Urmează pe hartă:</strong> lacul sărat format în 1964 pe locul fostei închisori, monumentul deținuților politici de la Ocnița, Biserica Adormirea Maicii Domnului, Fagul Miului, Lacul Doamnei și Fântâna Buridava. Le adăugăm după ce le stabilim locul exact. Până atunci, le găsiți în <a href="locuri-si-legende-ocnele-mari.html">Locuri și legende din Ocnele Mari</a> și <a href="bisericile-din-ocnele-mari.html">Bisericile vechi din Ocnele Mari</a>.</div>
 </aside>
 <div class="mapwrap"><div id="map" aria-label="Harta obiectivelor din Ocnele Mari"></div>
  <div class="mapbar"><button id="fit" type="button">Arată tot</button><button id="me" type="button">Unde sunt eu?</button></div>
@@ -95,30 +101,49 @@ h1{font-family:var(--display);font-weight:500;color:var(--ink);font-size:1.6rem;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 var HOME={name:"Salt Cabins",lat:45.0833938,lng:24.2642944};
-var CAT={relax:["Relaxare","var(--c-relax)","#2a7fa8"],ist:["Istorie","var(--c-ist)","#a3542a"],bis:["Biserici","var(--c-bis)","#7b4fa0"],nat:["Natură","var(--c-nat)","#3f8a3a"],copii:["Cu copiii","var(--c-copii)","#d08a12"]};
+var CAT={relax:["Relaxare","","#2a7fa8"],parc:["Parcuri","","#2f9e8f"],ist:["Istorie","","#a3542a"],bis:["Biserici","","#7b4fa0"],nat:["Natură","","#3f8a3a"],copii:["Cu copiii","","#d08a12"]};
 // Coordonate: Google Maps, verificate 13 dec. 2026. Distanțele pe drum: Google Maps (din articolele ghidului).
+// Fotografii: Wikimedia Commons, licențe libere, cu autorul menționat.
 var P=[
  {n:"Salina Ocnele Mari",c:["relax","copii","bis"],lat:45.0869619,lng:24.3075477,road:"4,1 km pe drum, cam 6 minute",
-  d:"Salină vizitabilă, cu cea mai mare biserică subterană din România. În salină sunt 13–15 °C, iar coborârea se face cu microbuzul. Are și loc de joacă pentru copii.",s:"Deschisă și iarna",u:"salina-ocnele-mari.html"},
+  d:"Salină vizitabilă, cu cea mai mare biserică subterană din România. În salină sunt 13–15 °C, iar coborârea se face cu microbuzul. Are și loc de joacă pentru copii. În august, galeriile găzduiesc festivalul The Jazz Cave.",s:"Deschisă și iarna",u:"salina-ocnele-mari.html",
+  img:{f:"Ocnele Mari 3031.JPG",a:"Stoschmidt",l:"CC BY-SA 4.0"}},
  {n:"Ștrandul Alb-Albastru, Ocnița",c:["relax","copii"],lat:45.0858721,lng:24.27803,road:"1,4 km pe drum, cam 3 minute",
-  d:"Complex de agrement cu două bazine cu apă sărată și un bazin cu nămol sapropelic.",s:"Doar vara",u:"strand-ocnele-mari-apa-sarata.html"},
+  d:"Complex de agrement cu două bazine cu apă sărată și un bazin cu nămol sapropelic, plus plajă cu nisip.",s:"Doar vara",u:"strand-ocnele-mari-apa-sarata.html"},
+ {n:"Parcul din Ocnița",c:["parc","copii"],lat:45.0867645,lng:24.2763915,
+  d:"Parc public în Ocnița, chiar lângă Ștrandul Alb-Albastru. Este deschis nonstop și puteți veni și cu câinele.",u:"orasul-ocnele-mari.html"},
  {n:"Ștrandul „fără fund”",c:["relax"],lat:45.0899849,lng:24.2947388,
-  d:"Amenajat pe locul unei foste mine de sare de peste 80 m adâncime. Apa are peste 300 g de sare la litru, așa că plutiți foarte ușor.",s:"Doar vara",u:"strand-ocnele-mari-apa-sarata.html"},
- {n:"Parcul de aventură Buridava",c:["copii"],lat:45.0910264,lng:24.2952375,
-  d:"Lângă ștrandul „fără fund”: 12 trasee, pentru copii de peste 4 ani și adulți.",u:"strand-ocnele-mari-apa-sarata.html"},
+  d:"Amenajat pe locul unei foste mine de sare de peste 80 m adâncime. Apa are peste 300 g de sare la litru, așa că plutiți foarte ușor. Are și bazin cu apă dulce pentru copii.",s:"Doar vara",u:"strand-ocnele-mari-apa-sarata.html"},
+ {n:"Parcul orașului Ocnele Mari",c:["parc","copii"],lat:45.0883519,lng:24.2966207,
+  d:"Parcul orășenesc, pe Strada Alexandru Ioan Cuza, la câțiva pași de ștrandul „fără fund” și de parcul de aventură. Deschis nonstop.",u:"orasul-ocnele-mari.html"},
+ {n:"Parcul de aventură Buridava",c:["copii","parc"],lat:45.0910264,lng:24.2952375,
+  d:"Vizavi de ștrandul „fără fund”: 12 trasee de cățărare, pentru copii de peste 4 ani și adulți. Veniți cu haine sport și încălțăminte închisă.",u:"strand-ocnele-mari-apa-sarata.html"},
+ {n:"Ecvestria Ranch",c:["copii","nat"],lat:45.0876269,lng:24.3146807,
+  d:"Club de echitație și fermă urbană: plimbări călare, cai, păsări exotice și alte animale de fermă. Are și restaurant.",u:"https://ecvestriaranch.ro/"},
+ {n:"Lacul cu apă sărată",c:["nat"],lat:45.0890356,lng:24.2871399,
+  d:"În zona Ocnele Mari–Ocnița, exploatarea sării prin dizolvare a dus la formarea unor lacuri sărate. Lacul nu este amenajat pentru vizitare: priviți-l de la distanță și nu vă apropiați de maluri.",u:"istoria-sarii-ocnele-mari.html"},
  {n:"Râpa Evantai (Râpa Corbilor)",c:["nat"],lat:45.0758929,lng:24.2860387,road:"aproximativ 3 km pe drum, cam 5 minute",
-  d:"Formațiune albă de tuf, de aproximativ 80 m înălțime, în Rezervația Naturală Ocnele Mari. Nu urcați pe pereții ei.",u:"evantaiul-ocnele-mari.html"},
+  d:"Formațiune albă de tuf, de aproximativ 80 m înălțime, în Rezervația Naturală Ocnele Mari. Are traseu marcat și panou de informare. Nu urcați pe pereții ei.",u:"evantaiul-ocnele-mari.html"},
  {n:"Buridava dacică",c:["ist"],lat:45.0793998,lng:24.2876387,
-  d:"Pe dealul Cosota de la Ocnița a fost Buridava, principalul centru al dacilor buri. Aici s-au găsit vasul regelui Thiamarkos și masca de bronz. Situl este protejat.",u:"buridava-dacica-ocnita.html"},
+  d:"Pe dealul Cosota de la Ocnița a fost Buridava, principalul centru al dacilor buri. Aici s-au găsit vasul regelui Thiamarkos și masca de bronz. Situl este protejat. La început de august, orașul găzduiește Festivalul Buridava.",u:"buridava-dacica-ocnita.html",
+  img:{f:"Dacian Fortress Buridava 06.JPG",a:"Saturnian",l:"CC BY-SA 3.0"}},
  {n:"Necropola Buridava",c:["ist"],lat:45.0806043,lng:24.2834299,
   d:"În 2016 au fost descoperite aici zece morminte de incinerație: prima necropolă dacică din perioada clasică identificată.",u:"buridava-dacica-ocnita.html"},
  {n:"Biserica Sfântul Gheorghe Domnesc",c:["bis","ist"],lat:45.0858964,lng:24.3027399,
-  d:"Ridicată în 1676–1677 și refăcută în vremea lui Constantin Brâncoveanu, cu pictură din 1717–1718. Monument istoric.",u:"bisericile-din-ocnele-mari.html"},
+  d:"Ridicată în 1676–1677 și refăcută în vremea lui Constantin Brâncoveanu, cu pictură din 1717–1718. Monument istoric.",u:"bisericile-din-ocnele-mari.html",
+  img:{f:"Biserica Sfântul Gheorghe Domnesc din Ocnele Mari.jpg",a:"Țetcu Mircea Rareș",l:"CC BY-SA 4.0"}},
+ {n:"Biserica Trăistari",c:["bis"],lat:45.0784606,lng:24.3120679,
+  d:"Biserică veche din Ocnele Mari, cu hramul Intrarea în Biserică a Maicii Domnului.",u:"bisericile-din-ocnele-mari.html",
+  img:{f:"RO VL Biserica Traistari Ocnele Mari (1).jpg",a:"Țetcu Mircea Rareș",l:"CC BY-SA 4.0"}},
  {n:"Biserica Sfânta Treime, Buda",c:["bis","ist"],lat:45.1017227,lng:24.3059978,
   d:"Biserică mică din 1731, în plan trilobat, în satul olarilor de la Buda.",u:"locuri-si-legende-ocnele-mari.html"},
  {n:"Biserica Sfântul Nicolae, Slătioarele",c:["bis","ist"],lat:45.072106,lng:24.249954,
-  d:"Biserica fostului schit de la Slătioarele, din a doua jumătate a secolului al XVI-lea, cu portretele ctitorilor. Monument istoric.",u:"bisericile-din-ocnele-mari.html"}
+  d:"Biserica fostului schit de la Slătioarele, din a doua jumătate a secolului al XVI-lea, cu portretele ctitorilor. Monument istoric.",u:"bisericile-din-ocnele-mari.html",
+  img:{f:"Biserica „Sf. Nicolae” din Slătioarele.JPG",a:"Nicu Farcaș",l:"CC BY-SA 4.0"}}
 ];
+var LIC={"CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed.ro","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/deed.ro"};
+function photo(p,w){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(p.img.f)+'?width='+w}
+function credit(p){return '<div class="cred">Foto: <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(p.img.f.replace(/ /g,'_'))+'" target="_blank" rel="noopener">'+p.img.a+'</a>, <a href="'+LIC[p.img.l]+'" target="_blank" rel="noopener">'+p.img.l+'</a>, Wikimedia Commons</div>'}
 function km(a,b,c,d){var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
 function fmt(n){return n.toFixed(1).replace('.',',')}
 var map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([45.086,24.285],13);
@@ -132,14 +157,14 @@ P.forEach(function(p,i){
  var col=CAT[p.c[0]][2], line=km(HOME.lat,HOME.lng,p.lat,p.lng);
  p.dist=p.road?p.road+' de la căbănuțe':'≈ '+fmt(line)+' km în linie dreaptă de la căbănuțe';
  p.m=L.marker([p.lat,p.lng],{icon:icon(col,i+1)}).addTo(map).bindPopup(
-  '<div class="pop"><h3>'+p.n+'</h3><div class="dist">'+p.dist+'</div><p>'+p.d+'</p>'+(p.s?'<p><span class="tag season">'+p.s+'</span></p>':'')+
+  (p.img?'<img class="ph" src="'+photo(p,480)+'" alt="'+p.n+'" loading="lazy">'+credit(p):'')+'<div class="pop"><h3>'+p.n+'</h3><div class="dist">'+p.dist+'</div><p>'+p.d+'</p>'+(p.s?'<p><span class="tag season">'+p.s+'</span></p>':'')+
   '<div class="acts"><a class="go" href="'+nav(p)+'" target="_blank" rel="noopener">Traseu de la căbănuțe</a><a href="'+p.u+'">Citește mai mult</a></div></div>');
  p.m.on('click',function(){sel(i,false)});
 });
 var list=document.getElementById('list');
 P.forEach(function(p,i){
  var li=document.createElement('li');li.className='item';li.tabIndex=0;
- li.innerHTML='<span class="num" style="background:'+CAT[p.c[0]][2]+'">'+(i+1)+'</span><div><h3>'+p.n+'</h3><div class="meta">'+p.dist+'</div><div class="tags">'+
+ li.innerHTML=(p.img?'<img class="th" src="'+photo(p,160)+'" alt="" loading="lazy">':'')+'<span class="num" style="background:'+CAT[p.c[0]][2]+'">'+(i+1)+'</span><div><h3>'+p.n+'</h3><div class="meta">'+p.dist+'</div><div class="tags">'+
   p.c.map(function(c){return '<span class="tag" style="background:'+CAT[c][2]+'">'+CAT[c][0]+'</span>'}).join('')+(p.s?'<span class="tag season">'+p.s+'</span>':'')+'</div></div>';
  li.onclick=function(){sel(i,true)};li.onkeydown=function(e){if(e.key==='Enter')sel(i,true)};
  p.li=li;list.appendChild(li);

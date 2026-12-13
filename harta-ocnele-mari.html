@@ -138,8 +138,12 @@ h2.sec{font-family:var(--label);font-size:.72rem;font-weight:700;letter-spacing:
  .opts label{min-height:40px;display:inline-flex;align-items:center;gap:.4rem}
  .opts input[type=checkbox]{width:20px;height:20px}
  .events li a{display:inline-block;padding:.35rem 0}.events select{min-height:40px;font-size:16px}
- .leaflet-popup-content{max-height:calc(52svh - 80px);overflow-y:auto;-webkit-overflow-scrolling:touch}
- .ph{height:120px}
+ .leaflet-popup-content{max-height:calc(52svh - 50px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .ph{height:90px}
+ .pop{display:flex;flex-direction:column;padding:.6rem .8rem .8rem}.pop>*{order:3}.pop h3{order:0;font-size:1.02rem}.pop .dist,.pop .walk{order:1}.pop .acts{order:2;margin:.45rem 0 .35rem;gap:.3rem}
+ .pop p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem}
+ .pop .acts a,.pop .acts button{font-size:.7rem;padding:.35rem .6rem}
+ .cred{display:none}
  .pop .acts a,.pop .acts button{min-height:40px;display:inline-flex;align-items:center}
  .daybar{flex-wrap:wrap;justify-content:center;gap:.45rem;width:calc(100% - 24px);padding:.55rem .6rem;bottom:calc(10px + env(safe-area-inset-bottom))}
  .daybar b{width:100%;text-align:center}
@@ -218,6 +222,7 @@ function popHtml(p){var h='';
  return h}
 P.forEach(function(p){p.m=L.marker([p.lat,p.lng],{icon:icon(p)}).addTo(map).bindPopup(function(){return popHtml(p)},{maxWidth:290,minWidth:290,autoPanPadding:[20,20]});
  p.m.on('click',function(){sel(p,false)});p.m.on('popupopen',function(){history.replaceState(null,'','#'+p.id)})});
+map.on('popupopen',function(e){var pe=e.popup&&e.popup.getElement&&e.popup.getElement();if(pe&&!pe._ts){pe._ts=1;['touchstart','pointerdown','mousedown'].forEach(function(n){pe.addEventListener(n,function(ev){ev.stopPropagation()},{passive:true})})}});
 map.on('popupclose',function(){if(location.hash&&location.hash.indexOf('#traseu-')!==0)history.replaceState(null,'',location.pathname)});
 
 // list

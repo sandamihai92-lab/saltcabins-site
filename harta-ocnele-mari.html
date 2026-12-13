@@ -248,7 +248,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-add]
  var s=e.target.closest('[data-share]');if(s){var p=byId[s.dataset.share];var url=location.origin+location.pathname+'#'+p.id;
   if(navigator.share){navigator.share({title:p.n,text:p.n,url:url}).catch(function(){})}
   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast(S.copied)},function(){prompt('',url)})}
-  else{prompt('',url)}}});
+  else{prompt('',url)}}},true);
 
 el('fit').textContent=S.fit;el('me').textContent=S.me;
 el('fit').onclick=function(){showRoute(null);apply(true)};

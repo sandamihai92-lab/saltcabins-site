@@ -114,6 +114,8 @@ nav.links a:hover{color:#fff}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .menu{background:var(--forest);padding:.4rem max(18px,env(safe-area-inset-right,0px)) 1.2rem max(18px,env(safe-area-inset-left,0px));display:grid}
+.menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(1.6rem + env(safe-area-inset-bottom,0px))}
+html.menu-open,html.menu-open body{overflow:hidden}
 .menu a{color:#fff;text-decoration:none;font-family:var(--display);font-size:1.35rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
 nav.links a.on{color:#fff;box-shadow:0 2px 0 var(--leaf-soft)}
 @media (max-width:1060px){.burger{display:inline-flex}}
@@ -658,7 +660,7 @@ ul.amen3{grid-template-columns:repeat(3,1fr);column-gap:1.6rem}
 (function(){
   var top=document.getElementById('top');
   var toTop=document.getElementById('totop'), menu=document.getElementById('menu'), burger=document.getElementById('burger');
-  function onScroll(){top.classList.toggle('solid',window.scrollY>40||!menu.hidden); toTop.hidden=window.scrollY<700;}
+  function onScroll(){top.classList.toggle('solid',window.scrollY>40||!menu.hidden); toTop.hidden=window.scrollY<700; document.documentElement.classList.toggle('menu-open',!menu.hidden);}
   burger.addEventListener('click',function(){var open=menu.hidden; menu.hidden=!open; burger.setAttribute('aria-expanded',open?'true':'false'); burger.setAttribute('aria-label',open?'Închide meniul':'Deschide meniul'); onScroll();});
   menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.hidden=true;burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Deschide meniul');onScroll();});});
   var links=document.querySelectorAll('nav.links a');
@@ -723,7 +725,7 @@ ul.amen3{grid-template-columns:repeat(3,1fr);column-gap:1.6rem}
   function openBk(e){
     if(!bk.showModal)return; // fara suport: link-ul duce la sectiunea Rezervare
     e.preventDefault(); slot.appendChild(form); bk.showModal(); setTimeout(function(){fIn.focus();},50);
-    menu.hidden=true; burger.setAttribute('aria-expanded','false');
+    menu.hidden=true; burger.setAttribute('aria-expanded','false'); onScroll();
   }
   document.querySelectorAll('.openbk').forEach(function(a){a.addEventListener('click',openBk);});
   bk.addEventListener('close',function(){home.insertBefore(form,after);});
